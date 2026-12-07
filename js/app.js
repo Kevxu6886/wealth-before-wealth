@@ -1593,6 +1593,7 @@
   function renderHousing(profile, opts) {
     var sp = specs.filter(function (x) { return x.template === 'house'; })[0];
     $('house-module').hidden = !sp;
+    $('stage-house-link').hidden = !sp;
     var table = $('house-compare');
     table.textContent = '';
     if (!sp) return;
