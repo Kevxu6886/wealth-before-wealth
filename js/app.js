@@ -2909,6 +2909,10 @@
       render();
     });
     $('goal-add').addEventListener('click', addGoal);
+    // Links to a folded panel open it first, so the jump lands on its contents.
+    document.querySelectorAll('a[href="#sheet-panel"]').forEach(function (a) {
+      a.addEventListener('click', function () { $('sheet-panel').open = true; });
+    });
     $('car-apply').addEventListener('click', applyCar);
     $('act-csv').addEventListener('click', exportCsv);
     $('rep-make').addEventListener('click', function () { buildReport(); $('report').scrollIntoView({ block: 'start' }); });

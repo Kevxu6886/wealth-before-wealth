@@ -290,20 +290,6 @@
             <div class="plan-grid" id="plan-out"></div>
             <p class="muted small" data-i18n="plan.gap"></p>
           </div>
-
-          <div class="panel" id="sheet-panel">
-            <div class="panel-head">
-              <h3 data-i18n="sheet.title"></h3>
-              <p class="muted small" id="sheet-sub"></p>
-            </div>
-            <div class="table-scroll"><table class="compare sheet" id="sheet"></table></div>
-            <p class="muted small" id="sheet-note"></p>
-            <div class="table-scroll"><table class="compare sheet" id="metrics"></table></div>
-            <details class="principles">
-              <summary data-i18n="dict.title"></summary>
-              <dl class="dict" id="dict"></dl>
-            </details>
-          </div>
         </div>
       </div>
 
@@ -317,6 +303,7 @@
           <li><a href="#stress-module" data-i18n="stage.link.stress"></a></li>
           <li><a href="#compare-panel" data-i18n="stage.link.compare"></a></li>
           <li><a href="#impact-panel" data-i18n="stage.link.impact"></a></li>
+          <li><a href="#sheet-panel" data-i18n="stage.link.sheet"></a></li>
         </ul>
       </div>
 
@@ -413,6 +400,21 @@
         <div class="table-scroll"><table class="compare" id="impact"></table></div>
         <p id="impact-longterm" class="muted"></p>
       </div>
+
+      <details class="panel wide fold" id="sheet-panel">
+        <summary><span class="fold-title" data-i18n="sheet.fold"></span><span class="muted small" data-i18n="sheet.foldNote"></span></summary>
+        <div class="panel-head">
+          <h3 data-i18n="sheet.title"></h3>
+          <p class="muted small" id="sheet-sub"></p>
+        </div>
+        <div class="table-scroll"><table class="compare sheet" id="sheet"></table></div>
+        <p class="muted small" id="sheet-note"></p>
+        <div class="table-scroll"><table class="compare sheet" id="metrics"></table></div>
+        <details class="principles">
+          <summary data-i18n="dict.title"></summary>
+          <dl class="dict" id="dict"></dl>
+        </details>
+      </details>
 
       <div class="stage" id="stage-act">
         <h3 class="stage-title" data-i18n="stage.act.title"></h3>
