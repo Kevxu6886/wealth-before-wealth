@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.1875rem; --text-xl: 1.4375rem; --text-2xl: 1.75rem; --text-3xl: 2.25rem;
+  --text-display-s: clamp(2.25rem, 3.6vw + 0.75rem, 3.75rem); --text-display: clamp(3.5rem, 11vw, 10.5rem);
+  --text-section: clamp(1.875rem, 2.2vw + 1rem, 3rem); --text-title: clamp(1.125rem, 0.5vw + 0.95rem, 1.375rem); --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.3125rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-fill: 2400ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1280px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 112px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* pine is the money; sprout is the life you are saving toward */
+  --color-paper: oklch(99% 0.003 150); --color-paper-2: oklch(96.6% 0.008 150); --color-paper-3: oklch(93% 0.012 150);
+  --color-ink: oklch(25% 0.055 160); --color-ink-2: oklch(35% 0.035 160); --color-muted: oklch(50% 0.022 158);
+  --color-rule: oklch(89% 0.012 150); --color-rule-2: oklch(30% 0.065 160);
+  --color-pine: oklch(31% 0.07 160); --color-pine-2: oklch(38% 0.075 160);
+  --color-accent: oklch(81% 0.175 133); --color-accent-ink: oklch(25% 0.055 160); --color-accent-deep: oklch(60% 0.165 136); --color-accent-soft: oklch(94% 0.055 133); --color-accent-pale: oklch(89% 0.075 133);
+  --color-focus: oklch(55% 0.16 140); --color-focus-on-ink: oklch(81% 0.175 133);
+  --color-paper-muted: oklch(84% 0.02 150); --color-ink-rule: oklch(40% 0.05 160); --color-slot: oklch(80% 0.03 150);
+  --font-display: "Manrope Variable", "Manrope", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Manrope Variable", "Manrope", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", ui-sans-serif, sans-serif;
+  --font-brand: "Manrope Variable", "Manrope", sans-serif;
+  --font-outlier: "Geist Mono Variable", ui-monospace, monospace;
+  --radius-card: 14px; --radius-control: 10px; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
+  --shadow-card: none;
+  --tracking-display: -0.035em; --display-weight: 800;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "life-centered-planning",
+  "version": "0.3.0",
+  "description": "Life-centered financial planning research site and prototype for young professionals",
+  "private": true,
+  "license": "MIT",
+  "author": "Brian Xu",
+  "scripts": {
+    "test": "node --test tests/engine.test.js tests/cases.test.js tests/assumptions.test.js tests/fuzz.test.js tests/invariants.test.js tests/i18n.test.js tests/budget.test.js"
+  }
+}

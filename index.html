@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wealth Before Wealth：未富之富</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<meta name="description" content="Wealth Before Wealth: a planning tool for people 22 to 35 with several goals and one paycheck. 未富之富：帮你在同一份工资里安排多个人生目标。">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-sc@5/index.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#stack" data-i18n="nav.stack">一份工资</a>
+
+<header class="nav">
+  <div class="container nav-bar">
+    <a class="wordmark" href="#top" aria-label="Wealth Before Wealth">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect class="mk-bg" width="48" height="48" rx="11"/><path class="mk-life" d="M10 14 L17 35 L24 20"/><path class="mk-money" d="M24 20 L31 35 L38 14"/></svg>
+      <span lang="en">Wealth Before Wealth</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#stack" data-i18n="nav.stack">一份工资</a>
+      <a href="#why" data-i18n="nav.why">为什么</a>
+      <a href="#system" data-i18n="nav.system">五个维度</a>
+      <a href="#prototype" data-i18n="nav.prototype">试算</a>
+      <a href="#faq" data-i18n="nav.faq">问答</a>
+    </nav>
+    <button class="lang" id="lang-toggle" type="button" data-i18n="lang.switch" data-i18n-aria="lang.label">English</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero: the name is the picture. The first wealth (the life you plan for) fills from an outline; the second (money) is solid. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <h1 id="hero-title" class="brand-head" lang="en">
+        <span class="w-life">Wealth</span>
+        <span class="w-rest"><span class="w-before">before</span> <span class="w-money">wealth</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="lead hero-line" data-i18n="hero.quiet"></p>
+        <div class="hero-act">
+          <div class="actions">
+            <a class="btn btn--primary" href="#stack" data-i18n="hero.cta1"></a>
+            <a class="btn" href="#prototype" data-i18n="hero.cta2"></a>
+          </div>
+          <p class="hero-scope" data-i18n="hero.scope"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature: one month's pay as a ruled ledger, from the engine, month by month. -->
+  <section id="stack" class="sec sec--lead" aria-labelledby="ledger-title">
+    <div class="container split split--lead">
+      <div class="split-text">
+        <h2 id="ledger-title" data-i18n-html="stack.title"></h2>
+        <p class="lead" id="ledger-lead" data-i18n="hero.lead"></p>
+        <p class="ledger-zero" id="ledger-zero" role="status"></p>
+        <div class="month-control">
+          <label for="ledger-month" data-i18n="ledger.month">看第几个月</label>
+          <div class="month-row">
+            <input type="range" id="ledger-month" min="1" max="120" step="1" value="10">
+            <output id="ledger-month-out" for="ledger-month">10</output>
+          </div>
+        </div>
+        <p class="small muted" data-i18n="stack.note"></p>
+      </div>
+      <div class="split-proof">
+        <table class="ledger" aria-describedby="ledger-lead">
+          <caption id="ledger-caption"></caption>
+          <thead><tr><th scope="col" data-i18n="ledger.item">去向</th><th scope="col" class="num" data-i18n="ledger.amount">金额</th><th scope="col" data-i18n="ledger.state">状态</th></tr></thead>
+          <tbody id="ledger-floor"></tbody>
+          <tbody id="ledger-value"></tbody>
+        </table>
+        <noscript><p class="small">Turn on JavaScript to see the paycheck split month by month.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why: why these years, with the reasons as a ruled list. -->
+  <section id="why" class="sec band" aria-labelledby="why-title">
+    <div class="container split">
+      <div class="split-text">
+        <h2 id="why-title" data-i18n-html="why.title"></h2>
+        <p class="lead" data-i18n="why.quiet"></p>
+      </div>
+      <div class="split-proof">
+        <figure class="age-fig" id="spot" aria-labelledby="life-cap">
+          <p class="age-figure" aria-hidden="true"><span>22</span><span class="age-to" data-i18n="hero.ageTo">到</span><span>35</span></p>
+          <div class="lifeline">
+            <div class="seg" style="--w:22"><span data-i18n="life.0"></span></div>
+            <div class="seg seg-young" style="--w:13"><span data-i18n="life.1"></span></div>
+            <div class="seg" style="--w:30"><span data-i18n="life.2"></span></div>
+            <div class="seg seg-retire" style="--w:20"><span data-i18n="life.3"></span></div>
+          </div>
+          <div class="ages" aria-hidden="true"><span>0</span><span>22</span><span>35</span><span>65</span><span>85</span></div>
+          <figcaption id="life-cap"><span data-i18n="why.beam"></span> <span data-i18n="why.beam2"></span></figcaption>
+        </figure>
+        <ol class="ruled reasons">
+          <li><span class="r-num">01</span><h3 data-i18n="why.c1.title"></h3><p data-i18n="why.c1.body"></p></li>
+          <li><span class="r-num">02</span><h3 data-i18n="why.c2.title"></h3><p data-i18n="why.c2.body"></p></li>
+          <li><span class="r-num">03</span><h3 data-i18n="why.c3.title"></h3><p data-i18n="why.c3.body"></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framework: five dimensions as a ruled list standing on the floor. -->
+  <section id="system" class="sec" aria-labelledby="system-title">
+    <div class="container split">
+      <div class="split-text">
+        <h2 id="system-title" data-i18n-html="system.title"></h2>
+        <p class="lead" data-i18n="system.quiet"></p>
+      </div>
+      <div class="split-proof">
+        <ol class="ruled dims">
+          <li><h3 data-i18n="dim.security"></h3><p data-i18n="dim.security.desc"></p></li>
+          <li><h3 data-i18n="dim.life"></h3><p data-i18n="dim.life.desc"></p></li>
+          <li><h3 data-i18n="dim.development"></h3><p data-i18n="dim.development.desc"></p></li>
+          <li><h3 data-i18n="dim.family"></h3><p data-i18n="dim.family.desc"></p></li>
+          <li><h3 data-i18n="dim.wealth"></h3><p data-i18n="dim.wealth.desc"></p></li>
+        </ol>
+        <p class="floor-slab" data-i18n="system.floor"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Six questions, one engine. -->
+  <section id="method" class="sec sec--tight" aria-labelledby="method-title">
+    <div class="container split">
+      <div class="split-text">
+        <h2 id="method-title" data-i18n-html="method.title"></h2>
+        <details class="principles">
+          <summary data-i18n="principles.more">八条原则</summary>
+          <ol>
+            <li data-i18n="p1"></li><li data-i18n="p2"></li><li data-i18n="p3"></li><li data-i18n="p4"></li>
+            <li data-i18n="p5"></li><li data-i18n="p6"></li><li data-i18n="p7"></li><li data-i18n="p8"></li>
+          </ol>
+        </details>
+      </div>
+      <div class="split-proof">
+        <ol class="ruled questions">
+          <li><span class="q-name" data-i18n="m1.title"></span><p data-i18n="m1.body"></p></li>
+          <li><span class="q-name" data-i18n="m2.title"></span><p data-i18n="m2.body"></p></li>
+          <li><span class="q-name" data-i18n="m3.title"></span><p data-i18n="m3.body"></p></li>
+          <li><span class="q-name" data-i18n="m4.title"></span><p data-i18n="m4.body"></p></li>
+          <li><span class="q-name" data-i18n="m5.title"></span><p data-i18n="m5.body"></p></li>
+          <li><span class="q-name" data-i18n="m6.title"></span><p data-i18n="m6.body"></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- The calculator: the page's job. -->
+  <section id="prototype" class="sec tool" aria-labelledby="proto-title">
+    <div class="container">
+      <div class="tool-head">
+        <h2 id="proto-title" data-i18n="proto.title"></h2>
+        <p class="lead" data-i18n="proto.lead"></p>
+      </div>
+
+      <!-- The seven steps of a financial plan, as a route through the calculator. -->
+      <nav class="steps" aria-labelledby="steps-label">
+        <p id="steps-label" class="visually-hidden" data-i18n="steps.label"></p>
+        <ol>
+          <li><a href="#inputs"><span class="step-n">1</span><span data-i18n="steps.s1"></span></a></li>
+          <li><a href="#step-goals"><span class="step-n">2</span><span data-i18n="steps.s2"></span></a></li>
+          <li><a href="#current"><span class="step-n">3</span><span data-i18n="steps.s3"></span></a></li>
+          <li><a href="#options-panel"><span class="step-n">4</span><span data-i18n="steps.s4"></span></a></li>
+          <li><a href="#report-panel"><span class="step-n">5</span><span data-i18n="steps.s5"></span></a></li>
+          <li><a href="#actions-panel"><span class="step-n">6</span><span data-i18n="steps.s6"></span></a></li>
+          <li><a href="#review-panel"><span class="step-n">7</span><span data-i18n="steps.s7"></span></a></li>
+        </ol>
+        <p class="muted small" data-i18n="steps.note"></p>
+      </nav>
+
+      <div class="proto">
+        <form class="inputs" id="inputs" autocomplete="off">
+          <div class="panel-head">
+            <h3 data-i18n="proto.profile"></h3>
+            <button class="link-btn" type="button" id="reset" data-i18n="reset"></button>
+          </div>
+          <div class="fields">
+            <label><span data-i18n="f.income"></span><input type="number" id="f-income" min="0" step="50" inputmode="decimal"></label>
+            <label><span data-i18n="f.gross"></span><input type="number" id="f-gross" min="0" step="50" inputmode="decimal" data-i18n-placeholder="f.optional"></label>
+            <label><span data-i18n="f.essentials"></span><input type="number" id="f-essentials" min="0" step="50" inputmode="decimal"></label>
+            <label><span data-i18n="f.rent"></span><input type="number" id="f-rent" min="0" step="50" inputmode="decimal" data-i18n-placeholder="f.optional"></label>
+            <label><span data-i18n="f.transport"></span><input type="number" id="f-transport" min="0" step="10" inputmode="decimal" data-i18n-placeholder="f.optional"></label>
+            <label><span data-i18n="f.debt"></span><input type="number" id="f-debt" min="0" step="10" inputmode="decimal"></label>
+            <label><span data-i18n="f.savings"></span><input type="number" id="f-savings" min="0" step="100" inputmode="decimal"></label>
+            <label><span data-i18n="f.emergency"></span><input type="number" id="f-emergency" min="0" max="24" step="1" inputmode="numeric"></label>
+            <label><span data-i18n="f.parents"></span><input type="number" id="f-parents" min="0" step="50" inputmode="decimal"></label>
+            <label><span data-i18n="f.parentsStart"></span><input type="number" id="f-parents-start" min="1" max="120" step="1" inputmode="numeric"></label>
+            <label><span data-i18n="f.growth"></span><input type="number" id="f-growth" min="-50" max="50" step="0.5" inputmode="decimal"></label>
+            <label><span data-i18n="f.rate"></span><input type="number" id="f-rate" min="0" max="20" step="0.25" inputmode="decimal"></label>
+            <label><span data-i18n="f.essGrowth"></span><input type="number" id="f-ess-growth" min="-10" max="20" step="0.5" inputmode="decimal"></label>
+            <label><span data-i18n="f.cardRate"></span><input type="number" id="f-card-rate" min="0" max="60" step="0.1" inputmode="decimal" data-i18n-placeholder="f.cardRateHint"></label>
+          </div>
+          <p class="muted small" data-i18n="f.partsNote"></p>
+
+          <details class="principles bg-q">
+            <summary data-i18n="bg.title"></summary>
+            <div class="fields">
+              <label><span data-i18n="bg.income"></span><select id="bg-income"><option value="" data-i18n="bg.pick"></option><option value="salary" data-i18n="bg.salary"></option><option value="variable" data-i18n="bg.variable"></option><option value="freelance" data-i18n="bg.freelance"></option></select></label>
+              <label><span data-i18n="bg.household"></span><select id="bg-household"><option value="" data-i18n="bg.pick"></option><option value="single" data-i18n="bg.single"></option><option value="dual" data-i18n="bg.dual"></option><option value="sole" data-i18n="bg.sole"></option></select></label>
+            </div>
+            <p class="muted small" id="bg-out" role="status"></p>
+          </details>
+
+          <h3 class="panel-sub" data-i18n="cf.title"></h3>
+          <div class="table-scroll"><table class="compare sheet" id="cashflow"></table></div>
+
+          <h3 class="panel-sub" id="step-goals" data-i18n="proto.goals"></h3>
+          <details class="principles values">
+            <summary data-i18n="val.title"></summary>
+            <p class="muted small" data-i18n="val.lead"></p>
+            <div class="value-chips" id="value-chips" role="group" data-i18n-aria="val.title"></div>
+            <p class="small" id="val-out" role="status"></p>
+          </details>
+          <div class="table-scroll">
+            <table class="goals-table">
+              <thead><tr><th data-i18n="th.goal"></th><th data-i18n="th.amount"></th><th data-i18n="th.month"></th></tr></thead>
+              <tbody id="goal-rows"></tbody>
+            </table>
+          </div>
+          <div class="goal-add">
+            <label><span data-i18n="tpl.addLabel"></span>
+              <select id="goal-template">
+                <option value="oneoff" data-i18n="tpl.oneoff"></option>
+                <option value="pet" data-i18n="tpl.pet"></option>
+                <option value="support" data-i18n="tpl.support"></option>
+                <option value="reserve" data-i18n="tpl.reserve"></option>
+                <option value="carSimple" data-i18n="tpl.carSimple"></option>
+                <option value="grad" data-i18n="tpl.grad"></option>
+                <option value="house" data-i18n="tpl.house"></option>
+                <option value="custom" data-i18n="tpl.custom"></option>
+              </select>
+            </label>
+            <button class="btn" type="button" id="goal-add" data-i18n="tpl.add"></button>
+          </div>
+          <p class="muted small" id="goal-limit" data-i18n="tpl.limit" hidden></p>
+
+          <label class="scenario"><span data-i18n="proto.scenario"></span>
+            <select id="scenario">
+              <option value="balanced" data-i18n="sc.balanced"></option>
+              <option value="life" data-i18n="sc.life"></option>
+              <option value="family" data-i18n="sc.family"></option>
+              <option value="development" data-i18n="sc.development"></option>
+              <option value="wealth" data-i18n="sc.wealth"></option>
+            </select>
+          </label>
+        </form>
+
+        <div class="results">
+          <p class="alert alert-input" id="input-errors" role="alert" hidden></p>
+          <div class="summary" id="summary"></div>
+          <div class="panel" id="current">
+            <h3 data-i18n="cur.title"></h3>
+            <div id="current-out"></div>
+          </div>
+          <p class="alert" id="deficit" role="status" hidden></p>
+          <p class="note" id="scenario-note" role="status" hidden></p>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-i18n="timeline.title"></h3>
+              <p class="muted small" data-i18n="timeline.legend"></p>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </div>
+
+          <div class="panel" id="options-panel">
+            <h3 data-i18n="opt.title"></h3>
+            <p class="muted small" data-i18n="opt.lead"></p>
+            <div id="options-out"></div>
+          </div>
+
+          <div class="panel">
+            <h3 data-i18n="plan.title"></h3>
+            <label class="inline"><span data-i18n="plan.pick"></span><select id="plan-goal"></select></label>
+            <div class="plan-grid" id="plan-out"></div>
+            <p class="muted small" data-i18n="plan.gap"></p>
+
+            <div class="rule" id="rule-box">
+              <h4 data-i18n="rule.title"></h4>
+              <p id="rule-out"></p>
+              <p class="muted small" data-i18n-html="rule.source"></p>
+            </div>
+          </div>
+
+          <div class="panel" id="sheet-panel">
+            <div class="panel-head">
+              <h3 data-i18n="sheet.title"></h3>
+              <p class="muted small" id="sheet-sub"></p>
+            </div>
+            <div class="table-scroll"><table class="compare sheet" id="sheet"></table></div>
+            <p class="muted small" id="sheet-note"></p>
+            <div class="table-scroll"><table class="compare sheet" id="metrics"></table></div>
+            <details class="principles">
+              <summary data-i18n="dict.title"></summary>
+              <dl class="dict" id="dict"></dl>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel wide" id="car-module">
+        <h3 data-i18n="car.title"></h3>
+        <p class="muted" data-i18n="car.lead"></p>
+        <div class="impact-controls car-controls">
+          <label><span data-i18n="car.financing"></span><select id="car-financing"><option value="cash" data-i18n="car.cash"></option><option value="loan" data-i18n="car.loan"></option></select></label>
+          <label><span data-i18n="car.down"></span><input type="number" id="car-down" min="0" max="100" step="5" inputmode="decimal"></label>
+          <label><span data-i18n="car.apr"></span><input type="number" id="car-apr" min="0" max="40" step="0.1" inputmode="decimal"></label>
+          <label><span data-i18n="car.term"></span><select id="car-term"><option value="36">36</option><option value="48">48</option><option value="60">60</option><option value="72">72</option></select></label>
+          <label><span data-i18n="car.tax"></span><input type="number" id="car-tax" min="0" max="20" step="0.01" inputmode="decimal"></label>
+          <label><span data-i18n="car.own"></span><input type="number" id="car-own" min="0" max="10000" step="10" inputmode="decimal"></label>
+          <label><span data-i18n="car.transit"></span><input type="number" id="car-transit" min="0" max="5000" step="10" inputmode="decimal"></label>
+          <label><span data-i18n="car.stress"></span><input type="number" id="car-stress" min="0" max="12" step="1" inputmode="numeric"></label>
+          <label><span data-i18n="car.dep"></span><input type="number" id="car-dep" min="0" max="60" step="0.5" inputmode="decimal"></label>
+        </div>
+        <div class="apply-bar">
+          <p class="note" id="car-status" role="status"></p>
+          <button class="btn btn--primary" type="button" id="car-apply" data-i18n="car.apply"></button>
+        </div>
+        <p class="note" id="car-apr-note" role="status" hidden></p>
+        <div class="table-scroll"><table class="compare car-compare" id="car-compare"></table></div>
+        <p class="muted small" id="car-assume"></p>
+        <p class="muted small" data-i18n="car.note"></p>
+      </div>
+
+      <div class="panel wide" id="debt-module">
+        <h3 data-i18n="debt.title"></h3>
+        <p class="muted" data-i18n="debt.lead"></p>
+        <div class="table-scroll" id="debt-table" hidden>
+          <table class="goals-table">
+            <thead><tr><th data-i18n="debt.name"></th><th data-i18n="debt.balance"></th><th data-i18n="debt.apr"></th><th data-i18n="debt.minPayment"></th><th><span class="visually-hidden" data-i18n="th.actions"></span></th></tr></thead>
+            <tbody id="debt-rows"></tbody>
+          </table>
+        </div>
+        <p class="muted small" id="debt-empty" data-i18n="debt.empty"></p>
+        <div class="goal-add"><button class="btn" type="button" id="debt-add" data-i18n="debt.add"></button></div>
+        <div id="debt-settings" hidden>
+          <div class="impact-controls car-controls">
+            <label><span data-i18n="debt.extra"></span><input type="number" id="debt-extra" min="0" step="25" inputmode="decimal"></label>
+            <label><span data-i18n="debt.method"></span><select id="debt-method"><option value="avalanche" data-i18n="debt.avalanche"></option><option value="snowball" data-i18n="debt.snowball"></option></select></label>
+            <label><span data-i18n="debt.start"></span><input type="number" id="debt-start" min="0" max="24" step="1" inputmode="numeric"></label>
+            <label><span data-i18n="debt.position"></span><select id="debt-position"><option value="before" data-i18n="debt.before"></option><option value="after" data-i18n="debt.after"></option></select></label>
+            <label class="check"><input type="checkbox" id="debt-rollover"><span data-i18n="debt.rollover"></span></label>
+          </div>
+          <div class="table-scroll"><table class="compare" id="debt-compare"></table></div>
+          <div class="debt-burden" id="debt-burden"></div>
+          <p class="muted small" data-i18n="debt.note"></p>
+        </div>
+      </div>
+
+      <div class="panel wide" id="house-module" hidden>
+        <h3><span data-i18n="house.title"></span><span class="muted" id="house-name"></span></h3>
+        <p class="muted" data-i18n="house.lead"></p>
+        <div class="table-scroll"><table class="compare" id="house-compare"></table></div>
+        <p id="house-diff"></p>
+        <p class="muted small" data-i18n="house.note"></p>
+      </div>
+
+      <div class="panel wide" id="stress-module">
+        <h3 data-i18n="stress.title"></h3>
+        <p class="muted" data-i18n="stress.lead"></p>
+        <div class="risk-card" id="risk-card"></div>
+        <div class="impact-controls car-controls">
+          <label><span data-i18n="stress.months"></span><input type="number" id="st-months" min="0" max="24" step="1" inputmode="numeric"></label>
+          <label><span data-i18n="stress.start"></span><input type="number" id="st-start" min="1" max="120" step="1" inputmode="numeric"></label>
+          <label><span data-i18n="stress.shock"></span><input type="number" id="st-shock" min="0" step="500" inputmode="decimal"></label>
+          <label><span data-i18n="stress.shockMonth"></span><input type="number" id="st-shock-month" min="1" max="120" step="1" inputmode="numeric"></label>
+        </div>
+        <div class="table-scroll"><table class="compare" id="stress-compare"></table></div>
+        <p id="stress-out"></p>
+      </div>
+
+      <div class="panel wide">
+        <h3 data-i18n="compare.title"></h3>
+        <p class="muted" data-i18n="compare.lead"></p>
+        <div class="table-scroll"><table class="compare" id="compare"></table></div>
+      </div>
+
+      <div class="panel wide">
+        <h3 data-i18n="impact.title"></h3>
+        <p class="muted" data-i18n="impact.lead"></p>
+        <div class="impact-controls">
+          <label><span data-i18n="impact.goal"></span><select id="impact-goal"></select></label>
+          <label><span data-i18n="impact.month"></span><input type="number" id="impact-month" min="1" max="120" step="1" inputmode="numeric"></label>
+          <label><span data-i18n="impact.amount"></span><input type="number" id="impact-amount" min="0" step="500" inputmode="decimal"></label>
+          <label class="check"><input type="checkbox" id="impact-first"><span data-i18n="impact.first"></span></label>
+        </div>
+        <div class="table-scroll"><table class="compare" id="impact"></table></div>
+        <p id="impact-longterm" class="muted"></p>
+      </div>
+
+      <div class="panel wide" id="report-panel">
+        <h3 data-i18n="rep.title"></h3>
+        <p class="muted" data-i18n="rep.lead"></p>
+        <div class="actions">
+          <button class="btn btn--primary" type="button" id="rep-make" data-i18n="rep.make"></button>
+          <button class="btn" type="button" id="rep-print" data-i18n="rep.print" hidden></button>
+        </div>
+        <p class="alert" id="rep-make-note" data-i18n="rep.makeNote" hidden></p>
+        <article class="report" id="report" hidden></article>
+      </div>
+
+      <div class="panel wide" id="actions-panel">
+        <h3 data-i18n="act.title"></h3>
+        <p class="muted" data-i18n="act.lead"></p>
+        <ul class="checklist act-phases" id="act-list"></ul>
+        <p class="muted small" id="act-more"></p>
+        <div class="actions">
+          <button class="btn" type="button" id="act-csv" data-i18n="act.csv"></button>
+        </div>
+        <p class="alert" id="act-invalid-note" data-i18n="act.invalidNote" hidden></p>
+        <p class="muted small" id="act-csv-status" role="status"></p>
+        <textarea class="csv-text" id="act-csv-text" rows="6" readonly hidden data-i18n-aria="act.csvAria"></textarea>
+      </div>
+
+      <div class="panel wide" id="review-panel">
+        <h3 data-i18n="rev.title"></h3>
+        <p class="muted" data-i18n="rev.lead"></p>
+        <div class="actions">
+          <button class="btn btn--primary" type="button" id="rev-save" data-i18n="rev.save"></button>
+          <label class="btn file-btn"><span data-i18n="rev.import"></span><input type="file" id="rev-file" accept="application/json,.json" class="visually-hidden"></label>
+          <button class="btn" type="button" id="rev-ics" data-i18n="rev.ics"></button>
+        </div>
+        <p class="alert" id="rev-invalid-note" data-i18n="rev.invalidNote" hidden></p>
+        <p class="note" id="rev-status" role="status" hidden></p>
+        <details class="principles">
+          <summary data-i18n="rev.pasteTitle"></summary>
+          <label><span data-i18n="rev.pasteLabel"></span><textarea id="rev-text" rows="4" spellcheck="false"></textarea></label>
+          <div class="actions"><button class="btn" type="button" id="rev-copy" data-i18n="rev.copy"></button><button class="btn" type="button" id="rev-load" data-i18n="rev.load"></button></div>
+        </details>
+        <div id="rev-compare" hidden>
+          <div class="fields">
+            <label><span data-i18n="rev.actual"></span><input type="number" id="rev-actual" min="0" step="100" inputmode="decimal"></label>
+            <label><span data-i18n="rev.actualDebt"></span><input type="number" id="rev-actual-debt" min="0" step="100" inputmode="decimal"></label>
+          </div>
+          <div class="table-scroll"><table class="compare sheet" id="rev-table"></table></div>
+          <p id="rev-out"></p>
+          <button class="btn" type="button" id="rev-restore" data-i18n="rev.restore"></button>
+        </div>
+        <p class="muted small" data-i18n="rev.triggers"></p>
+      </div>
+
+      <p class="disclaimer" data-i18n="proto.disclaimer"></p>
+    </div>
+  </section>
+
+  <!-- Questions people ask. -->
+  <section id="faq" class="sec" aria-labelledby="faq-title">
+    <div class="container split">
+      <div class="split-text">
+        <h2 id="faq-title" data-i18n="faq.title"></h2>
+      </div>
+      <div class="split-proof faq">
+        <details open><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+        <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+        <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+        <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+        <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer: a statement on the ink band, the links and the legal notes beneath. -->
+<footer class="close">
+  <div class="container">
+    <div class="close-head">
+      <p class="close-statement" data-i18n-html="close.title"></p>
+      <div class="close-side">
+        <p class="close-line" data-i18n="close.line"></p>
+        <a class="btn btn--paper" href="#prototype" data-i18n="close.cta"></a>
+      </div>
+    </div>
+    <nav class="close-links" aria-labelledby="close-links-label">
+      <span id="close-links-label" class="visually-hidden" data-i18n="footer.links">页面导航</span>
+      <a href="#stack" data-i18n="nav.stack">一份工资</a>
+      <a href="#why" data-i18n="nav.why">为什么</a>
+      <a href="#system" data-i18n="nav.system">五个维度</a>
+      <a href="#method" data-i18n="principles.more">八条原则</a>
+      <a href="#prototype" data-i18n="nav.prototype">试算</a>
+      <a href="#faq" data-i18n="nav.faq">问答</a>
+    </nav>
+    <div class="legal">
+      <details id="privacy"><summary data-i18n="legal.privacy"></summary><div data-i18n-html="legal.privacy.body"></div></details>
+      <details id="terms"><summary data-i18n="legal.terms"></summary><div data-i18n-html="legal.terms.body"></div></details>
+      <details id="about"><summary data-i18n="legal.about"></summary><div data-i18n-html="legal.about.body"></div></details>
+      <details id="principles-page"><summary data-i18n="legal.principles"></summary><div data-i18n-html="legal.principles.body"></div></details>
+      <details id="changelog"><summary data-i18n="legal.changelog"></summary><div data-i18n-html="legal.changelog.body"></div></details>
+    </div>
+    <div class="close-foot">
+      <p data-i18n="footer.wordmark">Wealth Before Wealth（未富之富）</p>
+      <p data-i18n="footer.by"></p>
+      <p data-i18n="footer.note"></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/base-case.js"></script>
+<script src="js/assumptions.js"></script>
+<script src="js/app.js"></script>
+<script src="js/scenes.js"></script>
+</body>
+</html>

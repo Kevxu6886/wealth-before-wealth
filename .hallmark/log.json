@@ -1,0 +1,89 @@
+[
+ {
+  "shape": "custom",
+  "theme": "custom",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "type-only brand name, first word fills on load",
+  "nav": "wordmark with monogram",
+  "footer": "statement on pine band",
+  "imagery": "product",
+  "photos": [],
+  "entry": "redesign",
+  "fingerprint": "wbw-custom",
+  "sections": [
+   "hero",
+   "ledger",
+   "why",
+   "system",
+   "method",
+   "calculator",
+   "faq",
+   "footer"
+  ],
+  "signature": "the pale Wealth filling to sprout green, then the paycheck ledger",
+  "waived": [
+   "38iii",
+   "2b"
+  ],
+  "prompt": "rebrand to Wealth Before Wealth, professional and simple, fintech feel, pine and sprout greens",
+  "date": "2026-12-06",
+  "mode": "build"
+ },
+ {
+  "shape": "workbench",
+  "theme": "sport",
+  "axes": "light/condensed-display/chromatic-volt",
+  "hero": "stage",
+  "nav": "edge-aligned",
+  "footer": "statement",
+  "imagery": "product",
+  "photos": [],
+  "entry": "redesign",
+  "fingerprint": "94f824",
+  "sections": [
+   "hero",
+   "ledger",
+   "why",
+   "system",
+   "method",
+   "calculator",
+   "faq",
+   "footer"
+  ],
+  "signature": "one month of pay as a results sheet with a month control",
+  "waived": [],
+  "prompt": "redesign: public site, drop roadmap, 22-35 focus, CTA into the ledger, professional and eye-catching",
+  "date": "2026-12-06",
+  "mode": "build"
+ },
+ {
+  "shape": "split-studio",
+  "theme": "ink",
+  "axes": "light/grotesk-sans/chromatic-teal",
+  "hero": "banner",
+  "nav": "floating-pill",
+  "footer": "mast",
+  "imagery": "the product",
+  "photos": 0,
+  "entry": "ledger",
+  "fingerprint": "6481ee",
+  "sections": [
+   "hero",
+   "ledger",
+   "why",
+   "system",
+   "method",
+   "prototype",
+   "faq",
+   "roadmap",
+   "footer"
+  ],
+  "signature": "paycheck ledger with month control",
+  "waived": [
+   "22"
+  ],
+  "prompt": "redesign life-centered-planning",
+  "date": "2026-12-05",
+  "mode": "build"
+ }
+]

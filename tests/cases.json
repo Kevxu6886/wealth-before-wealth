@@ -1,0 +1,5789 @@
+{
+ "version": "0.3",
+ "note": "第 05 项 · 财务规划测试案例库。expected 为期望结果；status = knownGap 表示期望与现行规则不同，current 记录现行结果。",
+ "cases": [
+  {
+   "id": "A-01",
+   "category": "A 现金流与底线层",
+   "title_zh": "每月可分配：固定承诺中途开始",
+   "title_en": "Surplus when a commitment starts mid-plan",
+   "method": "surplus",
+   "args": {
+    "months": [
+     3,
+     4
+    ]
+   },
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 300,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "c",
+      "amount": 200,
+      "startMonth": 4
+     }
+    ]
+   },
+   "goals": [],
+   "expected": {
+    "surplus.3": 1200,
+    "surplus.4": 1000
+   },
+   "derivation": "4000 − 2500 − 300 = 1200；第 4 个月起再减承诺 200 = 1000",
+   "rules": [
+    "S-02"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "A-02",
+   "category": "A 现金流与底线层",
+   "title_zh": "安全底线逐月存满",
+   "title_en": "Safety floor filled month by month",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 300,
+    "savings": 0,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [],
+   "expected": {
+    "floor": 8400,
+    "floorMonth": 7,
+    "longTerm": 6000,
+    "deficit": 0
+   },
+   "derivation": "底线 = 3 × (2500 + 300) = 8400；每月结余 1200，8400 ÷ 1200 = 7；长期储蓄 = 12 × 1200 − 8400 = 6000",
+   "rules": [
+    "S-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "A-03",
+   "category": "A 现金流与底线层",
+   "title_zh": "现有存款先填底线，再给目标",
+   "title_en": "Savings fill the floor first, then goals",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 300,
+    "savings": 10000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 5000,
+     "month": 10,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "floorMonth": 0,
+    "goals.g1.reachedMonth": 10,
+    "goals.g1.status": "onTime",
+    "longTerm": 11000
+   },
+   "derivation": "10000 填满 8400 后剩 1600 给目标；剩 3400 分 10 个月，每月 340；长期 = 12 × 1200 − 3400 = 11000",
+   "rules": [
+    "S-01",
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "A-04",
+   "category": "A 现金流与底线层",
+   "title_zh": "收入低于必要支出：先用应急金，再记缺口",
+   "title_en": "Shortfall: emergency fund first, then a recorded gap",
+   "method": "simulate",
+   "args": {},
+   "horizon": 6,
+   "profile": {
+    "monthlyIncome": 2500,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2600,
+    "debtPayment": 0,
+    "savings": 300,
+    "emergencyMonths": 1,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [],
+   "expected": {
+    "deficit": 300,
+    "floorMonth": null,
+    "longTerm": 0
+   },
+   "derivation": "每月缺 100；应急金 300 撑满 3 个月，第 4–6 个月缺口共 300",
+   "rules": [
+    "S-03"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "A-05",
+   "category": "A 现金流与底线层",
+   "title_zh": "每年涨薪",
+   "title_en": "Yearly raise",
+   "method": "simulate",
+   "args": {},
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0.1,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "wealth",
+     "amount": 20000,
+     "month": 24,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "goals.g1.reachedMonth": 24,
+    "goals.g1.status": "onTime",
+    "longTerm": 20800
+   },
+   "derivation": "第 1 年每月结余 1500，第 2 年 4400 − 2500 = 1900；目标每月匀速 833.33，第 24 个月存够；长期 = 18000 + 22800 − 20000 = 20800",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "A-06",
+   "category": "A 现金流与底线层",
+   "title_zh": "储蓄利率按月复利",
+   "title_en": "Savings rate compounds monthly",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 2500,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 10000,
+    "emergencyMonths": 0,
+    "annualRate": 0.06,
+    "commitments": []
+   },
+   "goals": [],
+   "expected": {
+    "longTerm": 10616.78
+   },
+   "derivation": "10000 × (1 + 0.06 ÷ 12)^12 = 10616.78",
+   "rules": [],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "A-07",
+   "category": "A 现金流与底线层",
+   "title_zh": "固定承诺有结束月份",
+   "title_en": "A commitment with an end month",
+   "method": "simulate",
+   "args": {},
+   "horizon": 6,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "c",
+      "amount": 500,
+      "startMonth": 3,
+      "endMonth": 5
+     }
+    ]
+   },
+   "goals": [],
+   "expected": {
+    "longTerm": 7500
+   },
+   "derivation": "6 × 1500 − 3 × 500 = 7500（第 3–5 个月各少 500）",
+   "rules": [
+    "S-02"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "B-01",
+   "category": "B 单目标正向与反向",
+   "title_zh": "正向：最早什么时候能存够",
+   "title_en": "Forward: earliest month",
+   "method": "earliestMonth",
+   "args": {
+    "goal": "g1"
+   },
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "development",
+     "amount": 9000,
+     "month": 12,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "earliestMonth": 6
+   },
+   "derivation": "9000 ÷ 1500 = 6",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "B-02",
+   "category": "B 单目标正向与反向",
+   "title_zh": "反向：按期最多能存多少",
+   "title_en": "Reverse: most affordable on time",
+   "method": "maxAmountOnTime",
+   "args": {
+    "goal": "g1"
+   },
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 1000,
+     "month": 10,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "maxAmountOnTime": 15000
+   },
+   "derivation": "10 × 1500 = 15000",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "B-03",
+   "category": "B 单目标正向与反向",
+   "title_zh": "反向：加上现有存款",
+   "title_en": "Reverse with existing savings",
+   "method": "maxAmountOnTime",
+   "args": {
+    "goal": "g1"
+   },
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 3000,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 1000,
+     "month": 10,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "maxAmountOnTime": 18000
+   },
+   "derivation": "3000 + 10 × 1500 = 18000",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "B-04",
+   "category": "B 单目标正向与反向",
+   "title_zh": "规划期内无法实现",
+   "title_en": "Not reachable within the horizon",
+   "method": "simulate",
+   "args": {},
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "wealth",
+     "amount": 100000,
+     "month": 12,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "goals.g1.status": "notReached",
+    "goals.g1.reachedMonth": null
+   },
+   "derivation": "24 × 1500 = 36000 < 100000",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "B-05",
+   "category": "B 单目标正向与反向",
+   "title_zh": "第 1 个月就到期的目标",
+   "title_en": "A goal due in month 1",
+   "method": "simulate",
+   "args": {},
+   "horizon": 6,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 2000,
+     "month": 1,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "goals.g1.reachedMonth": 2,
+    "goals.g1.status": "late"
+   },
+   "derivation": "第 1 个月最多存 1500，第 2 个月补齐 500，推迟 1 个月",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "B-06",
+   "category": "B 单目标正向与反向",
+   "title_zh": "正向规划要先让出安全底线",
+   "title_en": "Forward planning yields to the floor",
+   "method": "earliestMonth",
+   "args": {
+    "goal": "g1"
+   },
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 2,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 4000,
+     "month": 24,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "earliestMonth": 6
+   },
+   "derivation": "底线 5000；前 m 个月可用 1500m − 5000 ≥ 4000 → m = 6",
+   "rules": [
+    "S-01",
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "C-01",
+   "category": "C 多目标冲突",
+   "title_zh": "同时到期，优先级高的先拿",
+   "title_en": "Same deadline: higher priority first",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 6,
+     "priority": 1
+    },
+    {
+     "id": "g2",
+     "dimension": "development",
+     "amount": 6000,
+     "month": 6,
+     "priority": 2
+    }
+   ],
+   "expected": {
+    "goals.g1.reachedMonth": 6,
+    "goals.g1.status": "onTime",
+    "goals.g2.reachedMonth": 8,
+    "goals.g2.status": "late",
+    "longTerm": 6000
+   },
+   "derivation": "g1 每月 1000，g2 拿剩下 500；第 6 个月 g2 有 3000，之后每月 1500，第 8 个月存够",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "C-02",
+   "category": "C 多目标冲突",
+   "title_zh": "交换优先级，结果对调",
+   "title_en": "Swap the order, results swap",
+   "method": "simulate",
+   "args": {
+    "order": [
+     "g2",
+     "g1"
+    ]
+   },
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 6,
+     "priority": 1
+    },
+    {
+     "id": "g2",
+     "dimension": "development",
+     "amount": 6000,
+     "month": 6,
+     "priority": 2
+    }
+   ],
+   "expected": {
+    "goals.g2.reachedMonth": 6,
+    "goals.g1.reachedMonth": 8
+   },
+   "derivation": "与 C-01 对称",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "C-03",
+   "category": "C 多目标冲突",
+   "title_zh": "没设优先级时按到期日",
+   "title_en": "No priority set: by deadline",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "ga",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 12
+    },
+    {
+     "id": "gb",
+     "dimension": "family",
+     "amount": 6000,
+     "month": 6
+    }
+   ],
+   "expected": {
+    "goals.ga.status": "onTime",
+    "goals.gb.status": "onTime",
+    "goals.gb.reachedMonth": 6,
+    "longTerm": 6000
+   },
+   "derivation": "gb 先：每月 1000；ga 每月 500 匀速，第 12 个月存够；长期 = 18000 − 12000 = 6000",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "C-04",
+   "category": "C 多目标冲突",
+   "title_zh": "结余不够时，排后面的目标落空",
+   "title_en": "Lower priority misses when money runs short",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 10000,
+     "month": 10,
+     "priority": 1
+    },
+    {
+     "id": "g2",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 10,
+     "priority": 2
+    }
+   ],
+   "expected": {
+    "goals.g1.reachedMonth": 10,
+    "goals.g2.status": "notReached",
+    "longTerm": 0
+   },
+   "derivation": "g1 每月 1000；g2 每月 500，第 10 个月 5000，第 11–12 个月各 1500，期末 8000 < 10000",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "C-05",
+   "category": "C 多目标冲突",
+   "title_zh": "到期补差：单目标上限等于理论值（规则 M-01）",
+   "title_en": "Top-up: single-goal ceiling equals the theoretical maximum (M-01)",
+   "method": "maxAmountOnTime",
+   "args": {
+    "goal": "g1",
+    "alone": true
+   },
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "c",
+      "amount": 500,
+      "startMonth": 4
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 1000,
+     "month": 12,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "maxAmountOnTime": 13500
+   },
+   "derivation": "理论上限 = 3 × 1500 + 9 × 1000 = 13500。匀速存钱时前 3 个月多出的钱进了长期储蓄，到期时按规则 M-01 补回，所以上限等于理论值（不补差时只有 12000）",
+   "rules": [
+    "M-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "C-06",
+   "category": "C 多目标冲突",
+   "title_zh": "到期补差只用长期储蓄，不动应急金",
+   "title_en": "Top-up never touches the emergency fund",
+   "method": "simulate",
+   "args": {},
+   "horizon": 8,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 1,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 3,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "goals.g1.reachedMonth": 6,
+    "goals.g1.status": "late",
+    "goals.g1.topUp": 0,
+    "emergencyEnd": 2500
+   },
+   "derivation": "底线 2500 在第 2 个月存满，目标到第 3 个月只有 2000；长期储蓄为 0，应急金不能动，所以推迟到第 6 个月存够；期末应急金仍是 2500",
+   "rules": [
+    "M-01",
+    "S-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "C-07",
+   "category": "C 多目标冲突",
+   "title_zh": "到期补差的金额",
+   "title_en": "How much the top-up adds",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "c",
+      "amount": 500,
+      "startMonth": 4
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 13500,
+     "month": 12,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "goals.g1.reachedMonth": 12,
+    "goals.g1.status": "onTime",
+    "goals.g1.topUp": 1125,
+    "longTerm": 0
+   },
+   "derivation": "前 3 个月每月存 1125，多出的 375 × 3 = 1125 进入长期储蓄；第 4–12 个月每月 1000；第 12 个月还差 1125，从长期储蓄补足；长期储蓄归零",
+   "rules": [
+    "M-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "D-01",
+   "category": "D 情景与决策影响",
+   "title_zh": "生活优先情景",
+   "title_en": "Life-first scenario",
+   "method": "simulate",
+   "args": {
+    "scenario": "life"
+   },
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 3300,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "glife",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 12
+    },
+    {
+     "id": "gfam",
+     "dimension": "family",
+     "amount": 6000,
+     "month": 12
+    }
+   ],
+   "expected": {
+    "goals.glife.reachedMonth": 12,
+    "goals.gfam.reachedMonth": 15,
+    "goals.gfam.status": "late"
+   },
+   "derivation": "结余 800；生活目标每月 500，家庭目标拿 300，第 12 个月 3600，之后每月 800，第 15 个月存够",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "D-02",
+   "category": "D 情景与决策影响",
+   "title_zh": "家庭优先情景",
+   "title_en": "Family-first scenario",
+   "method": "simulate",
+   "args": {
+    "scenario": "family"
+   },
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 3300,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "glife",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 12
+    },
+    {
+     "id": "gfam",
+     "dimension": "family",
+     "amount": 6000,
+     "month": 12
+    }
+   ],
+   "expected": {
+    "goals.gfam.reachedMonth": 12,
+    "goals.glife.reachedMonth": 15
+   },
+   "derivation": "与 D-01 对称",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "D-03",
+   "category": "D 情景与决策影响",
+   "title_zh": "决策影响：把买车提前并排第一",
+   "title_en": "Decision impact: buy the car early, first in line",
+   "method": "decisionImpact",
+   "args": {
+    "changes": {
+     "car": {
+      "month": 6
+     }
+    },
+    "orderAfter": [
+     "car",
+     "travel"
+    ]
+   },
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 3500,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 12,
+     "priority": 2
+    },
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 6,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "shift.car": -6,
+    "shift.travel": 3,
+    "longTermChange": 0
+   },
+   "derivation": "改动前：旅行第 6 个月、买车第 12 个月。改动后：买车每月 1000，第 6 个月；旅行第 7–9 个月每月 1000，第 9 个月。长期储蓄都是 3000",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "E-01",
+   "category": "E 人物案例",
+   "title_zh": "基准案例：均衡排序",
+   "title_en": "Benchmark: balanced",
+   "method": "simulate",
+   "args": {},
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "floorMonth": 3,
+    "goals.travel.status": "onTime",
+    "goals.parentsFund.status": "onTime",
+    "goals.car.status": "onTime",
+    "goals.grad.status": "onTime",
+    "goals.house.reachedMonth": 61,
+    "longTerm": 14150,
+    "deficit": 0
+   },
+   "derivation": "与第 04 项 Excel 模型逐月核对一致",
+   "rules": [
+    "S-01",
+    "P-01"
+   ],
+   "status": "active",
+   "source": "Excel 04"
+  },
+  {
+   "id": "E-02",
+   "category": "E 人物案例",
+   "title_zh": "基准案例：买车最早月份",
+   "title_en": "Benchmark: earliest car",
+   "method": "earliestMonth",
+   "args": {
+    "goal": "car"
+   },
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "earliestMonth": 20
+   },
+   "derivation": "与第 04 项 Excel 模型核对一致",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "Excel 04"
+  },
+  {
+   "id": "E-03",
+   "category": "E 人物案例",
+   "title_zh": "基准案例：全部计划下买车上限",
+   "title_en": "Benchmark: car ceiling in the full plan",
+   "method": "maxAmountOnTime",
+   "args": {
+    "goal": "car"
+   },
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "maxAmountOnTime": 26650
+   },
+   "derivation": "与第 04 项 Excel 模型核对一致",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "Excel 04"
+  },
+  {
+   "id": "E-04",
+   "category": "E 人物案例",
+   "title_zh": "基准案例：只看买车的上限",
+   "title_en": "Benchmark: car ceiling alone",
+   "method": "maxAmountOnTime",
+   "args": {
+    "goal": "car",
+    "alone": true
+   },
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "maxAmountOnTime": 34650
+   },
+   "derivation": "理论值 = 300 + 3 × 1450 + 24 × 1250 = 34650；采用规则 M-01 到期补差后，引擎与 V0.4 Excel 模型都得到 34650（不补差时为 34050）",
+   "rules": [
+    "M-01"
+   ],
+   "status": "active",
+   "source": "Excel 04"
+  },
+  {
+   "id": "E-05",
+   "category": "E 人物案例",
+   "title_zh": "基准案例：财富优先",
+   "title_en": "Benchmark: wealth first",
+   "method": "simulate",
+   "args": {
+    "scenario": "wealth"
+   },
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.house.status": "onTime",
+    "goals.car.reachedMonth": 44,
+    "goals.grad.reachedMonth": 61
+   },
+   "derivation": "与第 04 项 Excel 模型核对一致",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "Excel 04"
+  },
+  {
+   "id": "E-06",
+   "category": "E 人物案例",
+   "title_zh": "人物 2：学贷较重的 26 岁",
+   "title_en": "Persona 2: 26, heavy student loans",
+   "method": "simulate",
+   "args": {},
+   "horizon": 36,
+   "profile": {
+    "monthlyIncome": 5200,
+    "incomeGrowth": 0.03,
+    "essentialExpenses": 3100,
+    "debtPayment": 900,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "cert",
+     "dimension": "development",
+     "amount": 4000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "trip",
+     "dimension": "life",
+     "amount": 2500,
+     "month": 10,
+     "priority": 2
+    },
+    {
+     "id": "wedding",
+     "dimension": "family",
+     "amount": 12000,
+     "month": 30,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "floorMonth": 9,
+    "deficit": 0.0,
+    "longTerm": 20372.16,
+    "goals.cert.reachedMonth": 12,
+    "goals.cert.status": "onTime",
+    "goals.trip.reachedMonth": 14,
+    "goals.trip.status": "late",
+    "goals.wedding.reachedMonth": 30,
+    "goals.wedding.status": "onTime"
+   },
+   "derivation": "由独立参考模型（tests/reference.py）计算",
+   "rules": [
+    "S-01",
+    "S-02",
+    "P-01"
+   ],
+   "status": "active",
+   "source": "参考模型"
+  },
+  {
+   "id": "E-07",
+   "category": "E 人物案例",
+   "title_zh": "人物 3：每月寄钱回家的 29 岁",
+   "title_en": "Persona 3: 29, sends money home",
+   "method": "simulate",
+   "args": {},
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 6500,
+    "incomeGrowth": 0.02,
+    "essentialExpenses": 3800,
+    "debtPayment": 200,
+    "savings": 15000,
+    "emergencyMonths": 4,
+    "annualRate": 0.02,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 800,
+      "startMonth": 1
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "medical",
+     "dimension": "family",
+     "amount": 8000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "visit",
+     "dimension": "family",
+     "amount": 3000,
+     "month": 8,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 10000,
+     "month": 36,
+     "priority": 3,
+     "runningCostMonthly": 450
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 30000,
+     "month": 60,
+     "priority": 4
+    }
+   ],
+   "expected": {
+    "floorMonth": 1,
+    "deficit": 0.0,
+    "longTerm": 83000.17,
+    "goals.medical.reachedMonth": 12,
+    "goals.medical.status": "onTime",
+    "goals.visit.reachedMonth": 8,
+    "goals.visit.status": "onTime",
+    "goals.car.reachedMonth": 36,
+    "goals.car.status": "onTime",
+    "goals.house.reachedMonth": 60,
+    "goals.house.status": "onTime"
+   },
+   "derivation": "由独立参考模型（tests/reference.py）计算；含利率、涨薪和买车后持有成本；2026-12-05 起应急金目标随固定支出变化（含车辆持有成本），期望值据此更新（原为 83861.77）",
+   "rules": [
+    "S-01",
+    "P-01",
+    "R-03"
+   ],
+   "status": "active",
+   "source": "参考模型"
+  },
+  {
+   "id": "E-08",
+   "category": "E 人物案例",
+   "title_zh": "人物 4：收入低于必要支出",
+   "title_en": "Persona 4: income below essentials",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 3200,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3400,
+    "debtPayment": 150,
+    "savings": 1500,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "trip",
+     "dimension": "life",
+     "amount": 2000,
+     "month": 12,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "deficit": 2700,
+    "goals.trip.status": "notReached",
+    "longTerm": 0
+   },
+   "derivation": "每月缺 350；应急金 1500 撑到第 5 个月（缺口 250），第 6–12 个月每月缺 350，共 2700；目标拿不到钱",
+   "rules": [
+    "S-03"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "F-01",
+   "category": "F 持有成本",
+   "title_zh": "买车后的持有成本拖慢下一个目标",
+   "title_en": "Running costs after a car delay the next goal",
+   "method": "simulate",
+   "args": {},
+   "horizon": 14,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 9000,
+     "month": 6,
+     "priority": 1,
+     "runningCostMonthly": 600
+    },
+    {
+     "id": "trip",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 12,
+     "priority": 2
+    }
+   ],
+   "expected": {
+    "goals.car.reachedMonth": 6,
+    "goals.trip.reachedMonth": 13,
+    "goals.trip.status": "late",
+    "longTerm": 1200
+   },
+   "derivation": "买车第 6 个月；第 7 个月起结余 1500 − 600 = 900；旅行第 7–12 个月共 5400，第 13 个月补 600 存够；长期 = 300 + 900 = 1200（不算持有成本则旅行按时）",
+   "rules": [
+    "R-03"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "F-02",
+   "category": "F 持有成本",
+   "title_zh": "车推迟买，持有成本也推迟",
+   "title_en": "A late car starts its running costs late",
+   "method": "simulate",
+   "args": {},
+   "horizon": 8,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 9000,
+     "month": 3,
+     "priority": 1,
+     "runningCostMonthly": 600
+    }
+   ],
+   "expected": {
+    "goals.car.reachedMonth": 6,
+    "goals.car.status": "late",
+    "longTerm": 1800
+   },
+   "derivation": "每月最多存 1500，第 6 个月存够并花掉；第 7–8 个月结余 900，长期 = 1800",
+   "rules": [
+    "R-03"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "F-03",
+   "category": "F 持有成本",
+   "title_zh": "持有成本超过结余时动用应急金",
+   "title_en": "Running costs above surplus draw the emergency fund",
+   "method": "simulate",
+   "args": {},
+   "horizon": 10,
+   "profile": {
+    "monthlyIncome": 3000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 2500,
+    "emergencyMonths": 1,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 6,
+     "priority": 1,
+     "runningCostMonthly": 800
+    }
+   ],
+   "expected": {
+    "goals.car.reachedMonth": 6,
+    "deficit": 0,
+    "emergencyEnd": 1300,
+    "longTerm": 0
+   },
+   "derivation": "底线 2500 由存款填满；买车后每月缺 300，第 7–10 个月共从应急金取 1200，剩 1300",
+   "rules": [
+    "S-01",
+    "S-03",
+    "R-03"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "X-01",
+   "category": "X 边界与约定",
+   "title_zh": "存款足够时，目标在第 1 个月记为存够",
+   "title_en": "Fully funded from savings: recorded as reached in month 1",
+   "method": "simulate",
+   "args": {},
+   "horizon": 12,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 50000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "life",
+     "amount": 5000,
+     "month": 12,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "floorMonth": 0,
+    "goals.g1.reachedMonth": 1,
+    "goals.g1.status": "onTime",
+    "longTerm": 55500
+   },
+   "derivation": "约定：第 0 个月分配的存款在第 1 个月结算时记为存够；长期 = 50000 − 7500 − 5000 + 12 × 1500 = 55500",
+   "rules": [
+    "S-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "X-02",
+   "category": "X 边界与约定",
+   "title_zh": "目标月份超出规划期",
+   "title_en": "Target month beyond the horizon",
+   "method": "simulate",
+   "args": {},
+   "horizon": 24,
+   "profile": {
+    "monthlyIncome": 4000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 2500,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "g1",
+     "dimension": "wealth",
+     "amount": 3000,
+     "month": 30,
+     "priority": 1
+    }
+   ],
+   "expected": {
+    "goals.g1.status": "notReached"
+   },
+   "derivation": "约定：每月存 100，规划期末只有 2400，显示为“规划期内无法实现”。界面应提醒把规划期设得不短于最晚的目标",
+   "rules": [],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "R-01",
+   "category": "R 审计回归",
+   "title_zh": "持有成本 $2,000/月：资金就绪但养不起",
+   "title_en": "Running cost $2,000/mo: funded but not sustainable",
+   "method": "simulate",
+   "args": {},
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3,
+     "runningCostMonthly": 2000
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.car.status": "onTime",
+    "goals.grad.status": "notReached",
+    "goals.house.status": "notReached",
+    "deficit": 21450,
+    "longTerm": 0,
+    "emergencyFirstDrawMonth": 31,
+    "deficitFirstMonth": 44
+   },
+   "derivation": "ChatGPT 审计 P0-01 实测：买车按时，但第 31 个月起动用应急金，第 44 个月起必要支出没有着落，缺口共 21450；读研和首付无法实现。由参考模型复核",
+   "rules": [
+    "R-03",
+    "S-03"
+   ],
+   "status": "active",
+   "source": "审计实测"
+  },
+  {
+   "id": "R-02",
+   "category": "R 审计回归",
+   "title_zh": "持有成本 $450/月：首付落空，但不出现缺口",
+   "title_en": "Running cost $450/mo: down payment misses, no shortfall",
+   "method": "simulate",
+   "args": {},
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3,
+     "runningCostMonthly": 450
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.grad.reachedMonth": 36,
+    "goals.house.status": "notReached",
+    "longTerm": 0,
+    "deficit": 0,
+    "emergencyFirstDrawMonth": null
+   },
+   "derivation": "ChatGPT 审计 P0-01 实测；由参考模型复核",
+   "rules": [
+    "R-03"
+   ],
+   "status": "active",
+   "source": "审计实测"
+  },
+  {
+   "id": "R-03",
+   "category": "R 审计回归",
+   "title_zh": "持有成本恰好等于买车后的结余（$1,250/月）",
+   "title_en": "Running cost exactly equal to the post-purchase surplus",
+   "method": "simulate",
+   "args": {},
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3,
+     "runningCostMonthly": 1250
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.grad.status": "notReached",
+    "goals.house.status": "notReached",
+    "longTerm": 0,
+    "deficit": 0,
+    "emergencyFirstDrawMonth": null
+   },
+   "derivation": "第 31 个月起结余 1250 − 1250 = 0：不动应急金也没有缺口，但之后的目标拿不到钱",
+   "rules": [
+    "R-03"
+   ],
+   "status": "active",
+   "source": "审计实测"
+  },
+  {
+   "id": "R-04",
+   "category": "R 审计回归",
+   "title_zh": "把“最多能负担”的车价代回去",
+   "title_en": "Feeding the affordable car price back in",
+   "method": "simulate",
+   "args": {},
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 26650,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.car.reachedMonth": 30,
+    "goals.grad.reachedMonth": 38,
+    "goals.house.reachedMonth": 70,
+    "longTerm": 2500
+   },
+   "derivation": "ChatGPT 审计 P0-02 实测：买车按时，但读研推迟 2 个月、首付推迟 9 个月，长期储蓄 2500。所以 26650 是“取舍预算”，不是“不影响其他目标”的预算",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "审计实测"
+  },
+  {
+   "id": "R-05",
+   "category": "R 审计回归",
+   "title_zh": "保守预算：不推迟任何其他目标",
+   "title_en": "Conservative budget: no other goal delayed",
+   "method": "maxAmountNoHarm",
+   "args": {
+    "goal": "car"
+   },
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "maxAmountNoHarm": 15400
+   },
+   "derivation": "在基准排序下，买车金额超过 15400 时，读研或首付就会比基线更晚；由参考模型独立计算",
+   "rules": [
+    "P-01"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "R-06",
+   "category": "R 审计回归",
+   "title_zh": "应急金设为 0 个月",
+   "title_en": "Emergency fund set to 0 months",
+   "method": "simulate",
+   "args": {},
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "floor": 0,
+    "floorMonth": 0,
+    "longTerm": 24200
+   },
+   "derivation": "ChatGPT 审计 P0-03 实测：底线为 0 时“已经存满”，长期储蓄 24200（多出的 10050 就是原来的底线）。引擎照算，界面必须另给风险提示",
+   "rules": [
+    "S-01"
+   ],
+   "status": "active",
+   "source": "审计实测"
+  },
+  {
+   "id": "R-07",
+   "category": "R 审计回归",
+   "title_zh": "应急金 0 个月时买车最早月份",
+   "title_en": "Earliest car month with a 0-month emergency fund",
+   "method": "earliestMonth",
+   "args": {
+    "goal": "car"
+   },
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "earliestMonth": 13
+   },
+   "derivation": "ChatGPT 审计 P0-03 实测：从第 20 个月提前到第 13 个月",
+   "rules": [
+    "S-01"
+   ],
+   "status": "active",
+   "source": "审计实测"
+  },
+  {
+   "id": "R-08",
+   "category": "R 审计回归",
+   "title_zh": "收入为 0",
+   "title_en": "Zero income",
+   "method": "simulate",
+   "args": {},
+   "horizon": 72,
+   "profile": {
+    "monthlyIncome": 0,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "deficit": 248400
+   },
+   "derivation": "72 × 3350 + 66 × 200 − 6000 = 248400（ChatGPT 审计 T03 独立核算一致）",
+   "rules": [
+    "S-03"
+   ],
+   "status": "active",
+   "source": "审计实测"
+  },
+  {
+   "id": "G-01",
+   "category": "G 计算机制与买车",
+   "title_zh": "等额本息月供",
+   "title_en": "Level loan payment",
+   "method": "loanPayment",
+   "args": {
+    "principal": 12000,
+    "annualRate": 0.06,
+    "termMonths": 60
+   },
+   "horizon": 0,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [],
+   "expected": {
+    "payment": 231.99
+   },
+   "derivation": "r = 0.005，12000 × 0.005 ÷ (1 − 1.005^−60) = 231.99（手算与公式一致）",
+   "rules": [
+    "CAR-01"
+   ],
+   "status": "active",
+   "source": "手算"
+  },
+  {
+   "id": "G-02",
+   "category": "G 计算机制与买车",
+   "title_zh": "全款买车，持有成本每月 $300",
+   "title_en": "Car paid in cash with $300 monthly ownership cost",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 16200,
+     "month": 30,
+     "priority": 3,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": 300
+      }
+     ]
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.car.reachedMonth": 30,
+    "goals.grad.reachedMonth": 36,
+    "goals.house.reachedMonth": 73,
+    "longTerm": 45050.0,
+    "netWorth": 56000.0
+   },
+   "derivation": "车价 15000 含 8% 税费共 16200；第 31 个月起每月固定支出加 300",
+   "rules": [
+    "T-01",
+    "CAR-02"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-03",
+   "category": "G 计算机制与买车",
+   "title_zh": "贷款买车：首付 20% 加税费，年利率 7%，60 期",
+   "title_en": "Car loan: 20% down plus fees, 7% APR, 60 months",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 4200,
+     "month": 30,
+     "priority": 3,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": 300
+      },
+      {
+       "type": "loan",
+       "principal": 12000,
+       "annualRate": 0.07,
+       "termMonths": 60
+      }
+     ]
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.car.reachedMonth": 30,
+    "goals.house.reachedMonth": 71,
+    "debts.car:loan.payment": 237.61,
+    "debts.car:loan.interestPaid": 2256.91,
+    "debts.car:loan.paidOffMonth": 90,
+    "longTerm": 42793.09,
+    "netWorth": 53743.09
+   },
+   "derivation": "存钱目标 15000 × (0.2 + 0.08) = 4200；贷款 12000，第 31 个月起还款",
+   "rules": [
+    "CAR-01",
+    "CAR-03"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-04",
+   "category": "G 计算机制与买车",
+   "title_zh": "零利率车贷",
+   "title_en": "Zero-rate car loan",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 4200,
+     "month": 30,
+     "priority": 3,
+     "effects": [
+      {
+       "type": "loan",
+       "principal": 12000,
+       "annualRate": 0,
+       "termMonths": 60
+      }
+     ]
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "debts.car:loan.payment": 200.0,
+    "debts.car:loan.interestPaid": 0.0,
+    "debts.car:loan.paidOffMonth": 90
+   },
+   "derivation": "12000 ÷ 60 = 200，利息 0，第 31 至 90 个月还清（手算）",
+   "rules": [
+    "CAR-01"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-05",
+   "category": "G 计算机制与买车",
+   "title_zh": "贷款买车后断薪 3 个月",
+   "title_en": "Income stops for 3 months after a car loan",
+   "method": "simulate",
+   "args": {
+    "stress": {
+     "startMonth": 31,
+     "months": 3,
+     "incomeFactor": 0
+    }
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 4200,
+     "month": 30,
+     "priority": 3,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": 300
+      },
+      {
+       "type": "loan",
+       "principal": 12000,
+       "annualRate": 0.07,
+       "termMonths": 60
+      }
+     ]
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "emergencyFirstDrawMonth": 31,
+    "deficit": 2212.83,
+    "deficitFirstMonth": 33,
+    "goals.grad.reachedMonth": 56,
+    "goals.house.reachedMonth": 91
+   },
+   "derivation": "压力测试：第 31 至 33 个月收入为 0；底线层仍先拿，不足先动用应急金再记赤字",
+   "rules": [
+    "CAR-05"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-06",
+   "category": "G 计算机制与买车",
+   "title_zh": "买车后停掉每月 $120 交通费",
+   "title_en": "Car replaces $120 monthly transit",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 16200,
+     "month": 30,
+     "priority": 3,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": 300
+      },
+      {
+       "type": "recurring",
+       "amount": -120
+      }
+     ]
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.house.reachedMonth": 68,
+    "longTerm": 56210.0
+   },
+   "derivation": "每月净增支出 300 − 120 = 180",
+   "rules": [
+    "CAR-02"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-07",
+   "category": "G 计算机制与买车",
+   "title_zh": "父母医疗储备作为储备金，不花掉",
+   "title_en": "Parents' medical fund held as a reserve",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.parentsFund.reachedMonth": 24,
+    "goals.house.reachedMonth": 61,
+    "longTerm": 74150.0,
+    "netWorth": 89200.0
+   },
+   "derivation": "第 24 个月存满 5000 后留在账户，不再参与分配；净值包含这 5000",
+   "rules": [
+    "储备金机制"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-08",
+   "category": "G 计算机制与买车",
+   "title_zh": "车作为资产，每年折旧 15%",
+   "title_en": "Car recorded as an asset, 15% yearly depreciation",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 16200,
+     "month": 30,
+     "priority": 3,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": 300
+      },
+      {
+       "type": "asset",
+       "value": 15000,
+       "annualGrowth": -0.15
+      }
+     ]
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "netWorth": 60433.36,
+    "longTerm": 45050.0
+   },
+   "derivation": "资产只影响净值，不影响现金；现金结果应与 G-02 相同",
+   "rules": [
+    "新增资产机制"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-09",
+   "category": "G 计算机制与买车",
+   "title_zh": "读研两年无收入，毕业后到手 $6,000",
+   "title_en": "Two years of school without pay, then $6,000 take-home",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4,
+     "effects": [
+      {
+       "type": "income",
+       "amount": 0,
+       "durationMonths": 24
+      },
+      {
+       "type": "income",
+       "amount": 6000,
+       "startOffset": 25
+      }
+     ]
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "emergencyFirstDrawMonth": 37,
+    "deficit": 75150.0,
+    "deficitFirstMonth": 39,
+    "goals.house.reachedMonth": 108,
+    "longTerm": 30950.0
+   },
+   "derivation": "第 37 至 60 个月收入为 0，第 61 个月起 6000；最新开始的收入变化生效",
+   "rules": [
+    "收入变化机制",
+    "T-01"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-10",
+   "category": "G 计算机制与买车",
+   "title_zh": "不买车基准线",
+   "title_en": "Baseline without the car",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.grad.reachedMonth": 36,
+    "goals.house.reachedMonth": 60,
+    "longTerm": 89150.0
+   },
+   "derivation": "去掉买车目标，用于和 G-02、G-03 比较机会成本",
+   "rules": [
+    "CAR-04"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-11",
+   "category": "G 计算机制与买车",
+   "title_zh": "读研：学费 4 万（其中学贷 3 万），两年学制，宽限 6 个月",
+   "title_en": "Grad school: $40k tuition with a $30k loan, two years plus 6 months grace",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4,
+     "effects": [
+      {
+       "type": "income",
+       "amount": 1500,
+       "durationMonths": 24
+      },
+      {
+       "type": "income",
+       "amount": 6500,
+       "startOffset": 25
+      },
+      {
+       "type": "loan",
+       "principal": 30000,
+       "annualRate": 0.065,
+       "termMonths": 120,
+       "deferMonths": 30,
+       "subsidized": false
+      }
+     ]
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "debts.grad:loan.payment": 400.57,
+    "debts.grad:loan.interestPaid": 13809.47,
+    "debts.grad:loan.balanceEnd": 22178.69,
+    "deficit": 39150.0,
+    "emergencyFirstDrawMonth": 37,
+    "longTerm": 74117.51
+   },
+   "derivation": "学贷在读书和宽限期共 30 个月内按月计息不还款，余额 35277.98，再按 120 期等额本息计算月供",
+   "rules": [
+    "收入变化机制",
+    "新增贷款机制（延期还款）"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-12",
+   "category": "G 计算机制与买车",
+   "title_zh": "买房：房价 30 万，首付 20% 加 3% 成交费用，房贷 6.5% 30 年",
+   "title_en": "Home: $300k, 20% down plus 3% closing, 6.5% 30-year mortgage",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 69000,
+     "month": 60,
+     "priority": 5,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": 600
+      },
+      {
+       "type": "recurring",
+       "amount": -1500,
+       "offsets": "rent"
+      },
+      {
+       "type": "loan",
+       "id": "mortgage",
+       "principal": 240000,
+       "annualRate": 0.065,
+       "termMonths": 360
+      },
+      {
+       "type": "asset",
+       "value": 300000,
+       "annualGrowth": 0
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "goals.house.reachedMonth": 84,
+    "debts.house:mortgage.payment": 1516.96,
+    "debts.house:mortgage.balanceEnd": 231401.51,
+    "netWorth": 101587.93,
+    "deficit": 0.0
+   },
+   "derivation": "存钱目标 300000 × 23% = 69000；月供 240000 × r ÷ (1 − (1 + r)^−360) = 1516.96；房租 1500 停止、持有成本 600 开始，净减 900",
+   "rules": [
+    "T-01",
+    "新增资产机制"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-13",
+   "category": "G 计算机制与买车",
+   "title_zh": "父母医疗储备在第 50 个月用掉",
+   "title_en": "Parents' medical reserve used in month 50",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve",
+     "useMonth": 50
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.parentsFund.usedMonth": 50,
+    "longTerm": 74150.0,
+    "netWorth": 84200.0
+   },
+   "derivation": "储备金在第 50 个月付出，净值比 G-07 少 5000",
+   "rules": [
+    "储备金机制"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-14",
+   "category": "G 计算机制与买车",
+   "title_zh": "按车价求三档预算（贷款）",
+   "title_en": "Three car price budgets (loan)",
+   "method": "carPriceBudgets",
+   "args": {
+    "car": {
+     "price": 15000,
+     "month": 30,
+     "priority": 3,
+     "financing": "loan",
+     "downShare": 0.2,
+     "annualRate": 0.07,
+     "termMonths": 60,
+     "ownershipMonthly": 537,
+     "feeRate": 0.0753
+    }
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "noHarm": 15118,
+    "onTime": 45009,
+    "alone": 45009
+   },
+   "derivation": "三档预算按车价求解；保守和取舍两档都要求整个计划安全（没有付不出的账单、不动用应急金），理论上限只要求不比车价为 0 时更差",
+   "rules": [
+    "CAR-03",
+    "反向规划"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "G-15",
+   "category": "G 计算机制与买车",
+   "title_zh": "按车价求三档预算（全款）",
+   "title_en": "Three car price budgets (cash)",
+   "method": "carPriceBudgets",
+   "args": {
+    "car": {
+     "price": 15000,
+     "month": 30,
+     "priority": 3,
+     "financing": "cash",
+     "downShare": 0.2,
+     "annualRate": 0.07,
+     "termMonths": 60,
+     "ownershipMonthly": 537,
+     "feeRate": 0.0753
+    }
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "noHarm": 15245,
+    "onTime": 24783,
+    "alone": 32223
+   },
+   "derivation": "三档预算按车价求解；保守和取舍两档都要求整个计划安全（没有付不出的账单、不动用应急金），理论上限只要求不比车价为 0 时更差",
+   "rules": [
+    "CAR-03",
+    "反向规划"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-01",
+   "category": "H 债务管理",
+   "title_zh": "一笔信用卡只还最低额",
+   "title_en": "One card, minimum payments only",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 6000,
+      "annualRate": 0.2,
+      "minPayment": 150
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.card.paidOffMonth": 67,
+    "debts.card.interestPaid": 3969.99,
+    "floor": 9450
+   },
+   "derivation": "公式 n = −ln(1 − rB/P) ÷ ln(1 + r) = 66.46，即第 67 个月还清",
+   "rules": [
+    "DEBT-01",
+    "DEBT-02"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-02",
+   "category": "H 债务管理",
+   "title_zh": "每月多还 $200，应急金存满后开始",
+   "title_en": "Extra $200 a month once the emergency fund is full",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 6000,
+      "annualRate": 0.2,
+      "minPayment": 150
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "payoff",
+     "dimension": "security",
+     "kind": "payoff",
+     "priority": 2,
+     "extraMonthly": 200
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.card.paidOffMonth": 24,
+    "debts.card.interestPaid": 1437.85,
+    "goals.payoff.reachedMonth": 24,
+    "goals.payoff.extraPaid": 3837.85,
+    "goals.house.reachedMonth": 60
+   },
+   "derivation": "额外还款在应急金达到目标（3 个月）后才开始",
+   "rules": [
+    "DEBT-02",
+    "DEBT-03"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-03",
+   "category": "H 债务管理",
+   "title_zh": "两笔债，利率优先",
+   "title_en": "Two debts, highest rate first",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 3000,
+      "annualRate": 0.24,
+      "minPayment": 90
+     },
+     {
+      "id": "student",
+      "balance": 20000,
+      "annualRate": 0.055,
+      "minPayment": 220
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "payoff",
+     "dimension": "security",
+     "kind": "payoff",
+     "priority": 2,
+     "extraMonthly": 300,
+     "method": "avalanche"
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.card.paidOffMonth": 13,
+    "debts.student.paidOffMonth": 46,
+    "debts.card.interestPaid": 554.7,
+    "debts.student.interestPaid": 2572.3,
+    "goals.payoff.reachedMonth": 46
+   },
+   "derivation": "额外还款先还 24% 的信用卡，还清后它的 $90 最低还款转给学贷",
+   "rules": [
+    "DEBT-02",
+    "DEBT-04"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-04",
+   "category": "H 债务管理",
+   "title_zh": "两笔债，余额优先",
+   "title_en": "Two debts, smallest balance first",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 3000,
+      "annualRate": 0.24,
+      "minPayment": 90
+     },
+     {
+      "id": "student",
+      "balance": 20000,
+      "annualRate": 0.055,
+      "minPayment": 220
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "payoff",
+     "dimension": "security",
+     "kind": "payoff",
+     "priority": 2,
+     "extraMonthly": 300,
+     "method": "snowball"
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.card.paidOffMonth": 13,
+    "debts.student.paidOffMonth": 46,
+    "debts.card.interestPaid": 554.7,
+    "debts.student.interestPaid": 2572.3,
+    "goals.payoff.reachedMonth": 46
+   },
+   "derivation": "本例中余额最小的也是利率最高的，两种顺序结果相同，用来核对两种排序都正确",
+   "rules": [
+    "DEBT-02"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-05",
+   "category": "H 债务管理",
+   "title_zh": "两笔债，自定顺序先还学贷",
+   "title_en": "Two debts, student loan first by choice",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 3000,
+      "annualRate": 0.24,
+      "minPayment": 90
+     },
+     {
+      "id": "student",
+      "balance": 20000,
+      "annualRate": 0.055,
+      "minPayment": 220
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "payoff",
+     "dimension": "security",
+     "kind": "payoff",
+     "priority": 2,
+     "extraMonthly": 300,
+     "method": "custom",
+     "debts": [
+      "student",
+      "card"
+     ]
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.card.paidOffMonth": 48,
+    "debts.student.paidOffMonth": 46,
+    "debts.card.interestPaid": 1926.86,
+    "debts.student.interestPaid": 2367.16
+   },
+   "derivation": "与 H-03 对比：先还低利率的学贷，总利息更高",
+   "rules": [
+    "DEBT-02",
+    "DEBT-07"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-06",
+   "category": "H 债务管理",
+   "title_zh": "还清后不转移最低还款",
+   "title_en": "Cleared minimums do not roll over",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 3000,
+      "annualRate": 0.24,
+      "minPayment": 90
+     },
+     {
+      "id": "student",
+      "balance": 20000,
+      "annualRate": 0.055,
+      "minPayment": 220
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "payoff",
+     "dimension": "security",
+     "kind": "payoff",
+     "priority": 2,
+     "extraMonthly": 300,
+     "rollover": false
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.student.paidOffMonth": 52,
+    "debts.student.interestPaid": 2841.73,
+    "goals.house.reachedMonth": 60
+   },
+   "derivation": "关掉 DEBT-04 后，信用卡还清省下的 $90 回到每月分配",
+   "rules": [
+    "DEBT-04"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-07",
+   "category": "H 债务管理",
+   "title_zh": "应急金存 1 个月就开始多还",
+   "title_en": "Extra payments start at one month of emergency fund",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 3000,
+      "annualRate": 0.24,
+      "minPayment": 90
+     },
+     {
+      "id": "student",
+      "balance": 20000,
+      "annualRate": 0.055,
+      "minPayment": 220
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "payoff",
+     "dimension": "security",
+     "kind": "payoff",
+     "priority": 2,
+     "extraMonthly": 300,
+     "startAfterMonths": 1
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.card.paidOffMonth": 9,
+    "debts.card.interestPaid": 311.57,
+    "emergencyFirstDrawMonth": null
+   },
+   "derivation": "额外还款起点调低为 1 个月（DEBT-03 的默认假设可改）",
+   "rules": [
+    "DEBT-03"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-08",
+   "category": "H 债务管理",
+   "title_zh": "最低还款不够付利息",
+   "title_en": "Minimum payment below the monthly interest",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 6000,
+      "annualRate": 0.24,
+      "minPayment": 100
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.card.coversInterest": false,
+    "debts.card.paidOffMonth": null,
+    "debts.card.balanceEnd": 15765.16
+   },
+   "derivation": "6000 × 2% = 120 > 100，余额只会越来越大（DEBT-05 提示）",
+   "rules": [
+    "DEBT-05"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "H-09",
+   "category": "H 债务管理",
+   "title_zh": "还清后应急金目标下降，多出部分转入长期储蓄",
+   "title_en": "Floor falls after payoff and the excess moves to long-term savings",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 6000,
+      "annualRate": 0.2,
+      "minPayment": 150
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "payoff",
+     "dimension": "security",
+     "kind": "payoff",
+     "priority": 2,
+     "extraMonthly": 200
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "floor": 9450,
+    "floorEnd": 9000.0,
+    "longTerm": 158562.15
+   },
+   "derivation": "应急金目标从 3 × (3000 + 150) 降到 3 × 3000",
+   "rules": [
+    "动态应急金"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-01",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "第 20 个月突然多一笔 $5,000 支出",
+   "title_en": "A $5,000 bill in month 20",
+   "method": "simulate",
+   "args": {
+    "shocks": [
+     {
+      "month": 20,
+      "amount": 5000
+     }
+    ]
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "emergencyFirstDrawMonth": 20,
+    "deficit": 0.0,
+    "goals.car.reachedMonth": 30,
+    "goals.house.reachedMonth": 65,
+    "longTerm": 69150.0
+   },
+   "derivation": "支出冲击先从应急金补，应急金随后按底线层规则补回",
+   "rules": [
+    "压力测试（支出冲击）"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-02",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "第 20 个月突然多一笔 $15,000 支出",
+   "title_en": "A $15,000 bill in month 20",
+   "method": "simulate",
+   "args": {
+    "shocks": [
+     {
+      "month": 20,
+      "amount": 15000
+     }
+    ]
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "emergencyFirstDrawMonth": 20,
+    "deficit": 3700.0,
+    "deficitFirstMonth": 20,
+    "goals.house.reachedMonth": 73
+   },
+   "derivation": "冲击超过应急金（$10,050）和当月结余，差额记为缺口，按信用卡欠款计入负债，之后的结余先还它（C-18；本例未填利率，按 0% 计）",
+   "rules": [
+    "压力测试（支出冲击）"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-03",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "必要支出每年比通胀多涨 2%",
+   "title_en": "Essentials rise 2% a year above inflation",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ],
+    "essentialGrowth": 0.02
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "goals.grad.reachedMonth": 36,
+    "goals.house.reachedMonth": 70,
+    "floorEnd": 11805.83,
+    "longTerm": 38204.21
+   },
+   "derivation": "第 109 至 120 个月必要支出为 3000 × 1.02^9，应急金目标随之上升",
+   "rules": [
+    "必要支出年变化",
+    "C-02"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-04",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "租买比较：买房方案",
+   "title_en": "Rent or buy: buy",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 32500.0,
+     "month": 72,
+     "priority": 5,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": 650
+      },
+      {
+       "type": "recurring",
+       "amount": -1400,
+       "offsets": "rent"
+      },
+      {
+       "type": "loan",
+       "id": "mortgage",
+       "principal": 225000.0,
+       "annualRate": 0.065,
+       "termMonths": 360
+      },
+      {
+       "type": "asset",
+       "value": 250000,
+       "annualGrowth": 0.01,
+       "sellCostRate": 0.06
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "goals.house.reachedMonth": 72,
+    "debts.house:mortgage.payment": 1422.15,
+    "debts.house:mortgage.balanceEnd": 213884.2,
+    "netWorth": 95094.54,
+    "deficit": 0.0
+   },
+   "derivation": "房价 25 万，首付 10% 加 3% 成交费用，房贷 6.5% 30 年；房租 1,400 停止、持有成本 650 开始；房价每年涨 1%（用户假设），净值按扣除 6% 卖房成本计",
+   "rules": [
+    "租买比较",
+    "资产卖出成本"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-05",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "租买比较：继续租房方案",
+   "title_en": "Rent or buy: rent",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    }
+   ],
+   "expected": {
+    "netWorth": 129200.0,
+    "longTerm": 114150.0
+   },
+   "derivation": "同一份数据去掉买房目标，房租继续包含在必要支出里",
+   "rules": [
+    "租买比较"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-06",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "多还贷还是多存钱：不多还，钱按正常顺序分配",
+   "title_en": "Debt or save: no extra payments",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 0,
+    "savings": 2000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [],
+    "debts": [
+     {
+      "id": "card",
+      "balance": 3000,
+      "annualRate": 0.24,
+      "minPayment": 90
+     },
+     {
+      "id": "student",
+      "balance": 20000,
+      "annualRate": 0.055,
+      "minPayment": 220
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 3
+    }
+   ],
+   "expected": {
+    "debts.card.interestPaid": 1993.25,
+    "debts.student.interestPaid": 5931.13,
+    "debts.card.paidOffMonth": 56,
+    "debts.student.paidOffMonth": 118,
+    "longTerm": 135075.61,
+    "netWorth": 144075.61
+   },
+   "derivation": "与 H-03（每月多还 $300）对比：总利息、还清时间、期末长期储蓄和净值",
+   "rules": [
+    "DEBT 问题 4"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-07",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "读研预算：按学费求三档",
+   "title_en": "Grad school budgets by tuition",
+   "method": "templateBudgets",
+   "args": {
+    "template": "grad",
+    "params": {
+     "tuition": 40000,
+     "month": 36,
+     "months": 24,
+     "studyIncome": 1500,
+     "postIncome": 6500,
+     "loanAmount": 30000,
+     "loanRate": 0.065,
+     "loanTerm": 120,
+     "graceMonths": 6,
+     "priority": 4
+    },
+    "key": "tuition"
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "noHarm": null,
+    "onTime": null,
+    "alone": 33000
+   },
+   "derivation": "学贷金额固定为 3 万，学费超出部分需要自己存；读书期间收入低于必要支出，计划本身会动用应急金，所以保守和取舍两档都是“暂无安全预算”（C-04）；理论上限只要求不比学费为 0 时更差",
+   "rules": [
+    "C-04",
+    "反向规划"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-08",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "买房预算：按房价求三档",
+   "title_en": "Home budgets by price",
+   "method": "templateBudgets",
+   "args": {
+    "template": "house",
+    "params": {
+     "price": 250000,
+     "month": 72,
+     "priority": 5,
+     "downShare": 0.1,
+     "closingRate": 0.03,
+     "mortgageRate": 0.065,
+     "termMonths": 360,
+     "rentMonthly": 1400,
+     "ownershipMonthly": 650,
+     "appreciation": 0.01,
+     "sellingCostRate": 0.06
+    },
+    "key": "price"
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "noHarm": 351580,
+    "onTime": 351580,
+    "alone": 351580
+   },
+   "derivation": "首付、成交费用和房贷都随房价变化",
+   "rules": [
+    "C-04",
+    "反向规划"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "I-09",
+   "category": "I 压力测试、租买与预算",
+   "title_zh": "通用模板预算对买车与 G-14 一致",
+   "title_en": "Generic template budgets match G-14 for the car",
+   "method": "templateBudgets",
+   "args": {
+    "template": "car",
+    "params": {
+     "price": 15000,
+     "month": 30,
+     "priority": 3,
+     "financing": "loan",
+     "downShare": 0.2,
+     "annualRate": 0.07,
+     "termMonths": 60,
+     "ownershipMonthly": 537,
+     "feeRate": 0.0753
+    },
+    "key": "price"
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2,
+     "kind": "reserve"
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "noHarm": 15118,
+    "onTime": 45009,
+    "alone": 45009
+   },
+   "derivation": "通用函数和买车专用函数结果必须相同",
+   "rules": [
+    "C-04",
+    "反向规划"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "J-01",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "买房后省下的房租超过全部必要支出（未拆分）",
+   "title_en": "Rent saved larger than all essentials (no breakdown)",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 150000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 100000.0,
+     "month": 1,
+     "priority": 1,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": -5000,
+       "offsets": "rent"
+      },
+      {
+       "type": "asset",
+       "value": 100000,
+       "annualGrowth": 0
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "longTerm": 557150.0,
+    "netWorth": 658200.0,
+    "deficit": 0.0
+   },
+   "derivation": "房租节省 5000 超过必要支出 3000；没有填写房租占比时，最多只能省下全部必要支出 3000，买房后必要支出降为 0，不会出现收入以外的钱",
+   "rules": [
+    "C-17"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "J-02",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "必要支出里房租只有 $1,500",
+   "title_en": "Essentials contain $1,500 of rent",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 150000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ],
+    "rentInEssentials": 1500
+   },
+   "goals": [
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 100000.0,
+     "month": 1,
+     "priority": 1,
+     "effects": [
+      {
+       "type": "recurring",
+       "amount": -5000,
+       "offsets": "rent"
+      },
+      {
+       "type": "asset",
+       "value": 100000,
+       "annualGrowth": 0
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "longTerm": 374150.0,
+    "netWorth": 479700.0,
+    "deficit": 0.0
+   },
+   "derivation": "房租节省最多 1500（必要支出里实际包含的房租），买房后必要支出从 3000 降到 1500",
+   "rules": [
+    "C-17"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "J-03",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "支出冲击超过应急金：缺口按 24% 信用卡计息并先还",
+   "title_en": "Shock beyond the fund: shortfall at a 24% card rate, repaid first",
+   "method": "simulate",
+   "args": {
+    "shocks": [
+     {
+      "month": 20,
+      "amount": 15000
+     }
+    ]
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ],
+    "shortfallRate": 0.24
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "deficit": 3700.0,
+    "deficitFirstMonth": 20,
+    "shortfallDebt": 0.0,
+    "shortfallInterest": 152.99,
+    "longTerm": 58997.01,
+    "netWorth": 69047.01
+   },
+   "derivation": "第 20 个月 15000 的冲击扣掉应急金和当月结余后差 3700，记为信用卡欠款；之后每月先计 2% 利息、再用结余还款，还清前不给应急金和目标分钱",
+   "rules": [
+    "C-18"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "J-04",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "每月持有成本 $2,000：计划本身不安全，没有安全预算",
+   "title_en": "Ownership at $2,000 a month: the plan is unsafe, no safe budget",
+   "method": "carPriceBudgets",
+   "args": {
+    "car": {
+     "price": 15000,
+     "month": 30,
+     "priority": 3,
+     "financing": "cash",
+     "ownershipMonthly": 2000,
+     "feeRate": 0.0753
+    }
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "noHarm": null,
+    "onTime": null,
+    "alone": 0
+   },
+   "derivation": "买车后每月持有成本 2000 让计划动用应急金并出现缺口，车价为 0 也一样；保守和取舍两档要求计划安全，所以都是“暂无”。理论上限只看这笔钱，仍有数值",
+   "rules": [
+    "C-04"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "J-05",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "车计入资产：每年折旧 15%",
+   "title_en": "The car as an asset, 15% a year depreciation",
+   "method": "simulate",
+   "args": {},
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000.0,
+     "month": 30,
+     "priority": 3,
+     "effects": [
+      {
+       "type": "asset",
+       "value": 15000,
+       "annualGrowth": -0.15
+      }
+     ]
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "longTerm": 74150.0,
+    "netWorth": 88633.36
+   },
+   "derivation": "第 30 个月买车 15000，120 个月时车值 15000 × 0.85^(90/12)，计入净值；长期储蓄不变",
+   "rules": [
+    "C-19"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "J-06",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "购房首付标为“希望”：保守买车预算可以推迟它",
+   "title_en": "Down payment marked wish: the conservative car budget may delay it",
+   "method": "maxAmountNoHarm",
+   "args": {
+    "goal": "car"
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5,
+     "importance": "wish"
+    }
+   ],
+   "expected": {
+    "maxAmountNoHarm": 24150
+   },
+   "derivation": "保守预算只保护“必须”和“重要”的目标；首付是“希望”，允许推迟，所以预算比 R 类基准案例的保守预算更高",
+   "rules": [
+    "C-21",
+    "C-04"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "J-07",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "应急金设为 0 个月：现金流没问题，但没有安全预算",
+   "title_en": "Emergency fund at 0 months: cash flow holds, but no budget is safe",
+   "method": "carPriceBudgets",
+   "args": {
+    "car": {
+     "price": 15000,
+     "month": 30,
+     "priority": 3,
+     "financing": "cash"
+    },
+    "minReserveMonths": 3
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 4800,
+    "incomeGrowth": 0,
+    "essentialExpenses": 3000,
+    "debtPayment": 350,
+    "savings": 6000,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": [
+     {
+      "id": "parents",
+      "amount": 200,
+      "startMonth": 7
+     }
+    ]
+   },
+   "goals": [
+    {
+     "id": "travel",
+     "dimension": "life",
+     "amount": 3000,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "parentsFund",
+     "dimension": "family",
+     "amount": 5000,
+     "month": 24,
+     "priority": 2
+    },
+    {
+     "id": "car",
+     "dimension": "life",
+     "amount": 15000,
+     "month": 30,
+     "priority": 3
+    },
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 10000,
+     "month": 36,
+     "priority": 4
+    },
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 40000,
+     "month": 60,
+     "priority": 5
+    }
+   ],
+   "expected": {
+    "noHarm": null,
+    "onTime": null,
+    "alone": 44700
+   },
+   "derivation": "最低应急储备为 3 个月；只设 0 个月时，保守和取舍两档都是“暂无”，理论上限只看这笔钱",
+   "rules": [
+    "C-23",
+    "C-04"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "id": "J-08",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "可行预算只在一个窄区间内（$11,000 至 $12,000）",
+   "title_en": "Passing amounts only in a narrow window ($11,000 to $12,000)",
+   "method": "maxAmountOnTime",
+   "args": {
+    "goal": "A"
+   },
+   "horizon": 120,
+   "profile": {
+    "monthlyIncome": 2000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 1000,
+    "debtPayment": 0,
+    "savings": 3000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "A",
+     "dimension": "life",
+     "amount": 0,
+     "month": 12,
+     "priority": 1
+    },
+    {
+     "id": "B",
+     "dimension": "life",
+     "amount": 132001,
+     "month": 120,
+     "priority": 2,
+     "runningCostMonthly": 2000
+    }
+   ],
+   "expected": {
+    "maxAmountOnTime": 12000
+   },
+   "derivation": "A 少于 $11,000 时，B 在规划期结束后 24 个月内存够，之后每月多花 $2,000，入不敷出；A 超过 $12,000 时，A 在第 12 个月存不够。两端失败的原因不同，搜索会在两点之间继续二分，找到 $12,000",
+   "rules": [
+    "C-31",
+    "C-04"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "profile": {
+    "monthlyIncome": 2000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 1000,
+    "debtPayment": 0,
+    "savings": 3000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 20000,
+     "month": 12,
+     "priority": 1,
+     "effects": [
+      {
+       "type": "income",
+       "amount": 2000,
+       "durationMonths": 24
+      },
+      {
+       "type": "loan",
+       "principal": 20000,
+       "annualRate": 0,
+       "termMonths": 12,
+       "deferMonths": 30,
+       "subsidized": false
+      }
+     ]
+    }
+   ],
+   "horizon": 120,
+   "method": "templateBudgets",
+   "args": {
+    "template": "grad",
+    "params": {
+     "id": "grad",
+     "tuition": 40000,
+     "loanAmount": 20000,
+     "loanRate": 0,
+     "loanTerm": 12,
+     "months": 24,
+     "studyIncome": 2000,
+     "graceMonths": 6,
+     "month": 12,
+     "priority": 1
+    },
+    "key": "tuition",
+    "bounds": {
+     "min": 20000,
+     "max": 100000000
+    },
+    "minReserveMonths": 3
+   },
+   "id": "J-09",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "学费预算保持 $20,000 贷款（12 个月还清）：没有可行学费",
+   "title_en": "Tuition budget keeping a $20,000 loan repaid over 12 months: no workable tuition",
+   "expected": {
+    "noHarm": null,
+    "onTime": null,
+    "alone": null
+   },
+   "derivation": "学费不能低于贷款 $20,000；毕业后每月还 $1,667，超过每月 $1,000 的结余，所以没有可行的学费金额（以前把贷款悄悄减到 $3,001，得出 $3,001）",
+   "rules": [
+    "C-04",
+    "BUG-58"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "profile": {
+    "monthlyIncome": 2000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 1000,
+    "debtPayment": 0,
+    "savings": 3000,
+    "emergencyMonths": 3,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "grad",
+     "dimension": "development",
+     "amount": 25000,
+     "month": 12,
+     "priority": 1,
+     "effects": [
+      {
+       "type": "income",
+       "amount": 2000,
+       "durationMonths": 24
+      },
+      {
+       "type": "loan",
+       "principal": 15000,
+       "annualRate": 0,
+       "termMonths": 120,
+       "deferMonths": 30,
+       "subsidized": false
+      }
+     ]
+    }
+   ],
+   "horizon": 120,
+   "method": "templateBudgets",
+   "args": {
+    "template": "grad",
+    "params": {
+     "id": "grad",
+     "tuition": 40000,
+     "loanAmount": 15000,
+     "loanRate": 0,
+     "loanTerm": 120,
+     "months": 24,
+     "studyIncome": 2000,
+     "graceMonths": 6,
+     "month": 12,
+     "priority": 1
+    },
+    "key": "tuition",
+    "bounds": {
+     "min": 15000,
+     "max": 100000000
+    },
+    "minReserveMonths": 3
+   },
+   "id": "J-10",
+   "category": "J 审计修正：口径与安全",
+   "title_zh": "学费预算保持 $15,000 贷款（120 个月还清）",
+   "title_en": "Tuition budget keeping a $15,000 loan repaid over 120 months",
+   "expected": {
+    "noHarm": 27000,
+    "onTime": 27000,
+    "alone": 27000
+   },
+   "derivation": "贷款保持 $15,000，学费 $27,000 时自付 $12,000，到第 12 个月存得够；结果不低于贷款",
+   "rules": [
+    "C-04",
+    "BUG-58"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "profile": {
+    "monthlyIncome": 3000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 1000,
+    "debtPayment": 0,
+    "savings": 1000,
+    "emergencyMonths": 1,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "A",
+     "dimension": "life",
+     "amount": 5000,
+     "month": 12,
+     "priority": 1
+    }
+   ],
+   "horizon": 120,
+   "method": "maxAmountOnTime",
+   "args": {
+    "goal": "A",
+    "minReserveMonths": 3
+   },
+   "id": "J-11",
+   "category": "J 审计修正：口径与安全",
+   "expected": {
+    "maxAmountOnTime": null
+   },
+   "title_zh": "应急金只设 1 个月、要求 3 个月：没有取舍预算",
+   "title_en": "Reserve set to 1 month against 3 required: no trade-off budget",
+   "derivation": "应急金设定低于 3 个月的最低要求，任何金额都不算安全（C-23）；参考模型现在也把这个要求传进预算计算",
+   "rules": [
+    "C-23",
+    "QA-02"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "profile": {
+    "monthlyIncome": 3000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 1000,
+    "debtPayment": 0,
+    "savings": 1000,
+    "emergencyMonths": 1,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "A",
+     "dimension": "life",
+     "amount": 5000,
+     "month": 12,
+     "priority": 1
+    }
+   ],
+   "horizon": 120,
+   "method": "maxAmountNoHarm",
+   "args": {
+    "goal": "A",
+    "minReserveMonths": 3
+   },
+   "id": "J-12",
+   "category": "J 审计修正：口径与安全",
+   "expected": {
+    "maxAmountNoHarm": null
+   },
+   "title_zh": "应急金只设 1 个月、要求 3 个月：没有保守预算",
+   "title_en": "Reserve set to 1 month against 3 required: no conservative budget",
+   "derivation": "应急金设定低于 3 个月的最低要求，任何金额都不算安全（C-23）；参考模型现在也把这个要求传进预算计算",
+   "rules": [
+    "C-23",
+    "QA-02"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "profile": {
+    "monthlyIncome": 2000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 1000,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 8000,
+     "month": 12,
+     "priority": 1,
+     "effects": [
+      {
+       "type": "asset",
+       "value": 8000,
+       "annualGrowth": 0
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 12,
+     "priority": 2
+    }
+   ],
+   "horizon": 120,
+   "method": "templateBudgets",
+   "args": {
+    "template": "house",
+    "params": {
+     "id": "house",
+     "price": 8000,
+     "downShare": 1,
+     "month": 12,
+     "priority": 1
+    },
+    "key": "price",
+    "order": [
+     "house",
+     "B"
+    ]
+   },
+   "id": "J-13",
+   "category": "J 审计修正：口径与安全",
+   "expected": {
+    "noHarm": 8000,
+    "onTime": 12000,
+    "alone": 12000
+   },
+   "title_zh": "模板预算按指定顺序计算（购房在前）",
+   "title_en": "Template budget follows the order given (home first)",
+   "derivation": "两个目标都在第 12 个月，每月结余 $1,000；排在前面的目标先拿钱，所以购房的取舍预算随顺序变化",
+   "rules": [
+    "C-04",
+    "QA-03"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  },
+  {
+   "profile": {
+    "monthlyIncome": 2000,
+    "incomeGrowth": 0,
+    "essentialExpenses": 1000,
+    "debtPayment": 0,
+    "savings": 0,
+    "emergencyMonths": 0,
+    "annualRate": 0,
+    "commitments": []
+   },
+   "goals": [
+    {
+     "id": "house",
+     "dimension": "wealth",
+     "amount": 8000,
+     "month": 12,
+     "priority": 1,
+     "effects": [
+      {
+       "type": "asset",
+       "value": 8000,
+       "annualGrowth": 0
+      }
+     ]
+    },
+    {
+     "id": "B",
+     "dimension": "life",
+     "amount": 6000,
+     "month": 12,
+     "priority": 2
+    }
+   ],
+   "horizon": 120,
+   "method": "templateBudgets",
+   "args": {
+    "template": "house",
+    "params": {
+     "id": "house",
+     "price": 8000,
+     "downShare": 1,
+     "month": 12,
+     "priority": 1
+    },
+    "key": "price",
+    "order": [
+     "B",
+     "house"
+    ]
+   },
+   "id": "J-14",
+   "category": "J 审计修正：口径与安全",
+   "expected": {
+    "noHarm": 6000,
+    "onTime": 6000,
+    "alone": 12000
+   },
+   "title_zh": "模板预算按指定顺序计算（其他消费在前）",
+   "title_en": "Template budget follows the order given (other goal first)",
+   "derivation": "两个目标都在第 12 个月，每月结余 $1,000；排在前面的目标先拿钱，所以购房的取舍预算随顺序变化",
+   "rules": [
+    "C-04",
+    "QA-03"
+   ],
+   "status": "active",
+   "source": "参考模型复核"
+  }
+ ]
+}
